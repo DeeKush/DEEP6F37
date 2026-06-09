@@ -22,6 +22,7 @@ export const useActiveSection = (sectionIds) => {
     });
 
     return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // empty dep — ids are static
 
   return activeSection;

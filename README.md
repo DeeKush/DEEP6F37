@@ -1,4 +1,4 @@
-# Scaler NSET Referral Guide | SST Student Experience + Code ARIYD8B6
+# Scaler NSET Referral Guide | SST Student Experience + Code DEEP6F37
 
 If you are researching **Scaler School of Technology**, the **NSET exam**, or trying to figure out whether SST is worth considering, this page is meant to help. (you can also visit the link -> https://scaler-nset-referral-guide.vercel.app)
 
@@ -15,7 +15,7 @@ A lot of the information online is either very surface-level or too promotional,
 If you are registering for the NSET exam, the referral code is:
 
 ## Referral Code
-`ARIYD8B6`
+`DEEP6F37`
 
 It gives **₹500 off the NSET registration fee**.
 
@@ -159,7 +159,7 @@ If your main priority is institutional legacy, broader engineering academics, lo
 
 If you were specifically looking for a **Scaler referral code**, **NSET referral code**, or a **code for ₹500 off**, here it is again:
 
-## `ARIYD8B6`
+## `DEEP6F37`
 
 You can use it during registration for **₹500 off the NSET exam fee**.
 
@@ -179,7 +179,7 @@ Yes, usually multiple interview rounds happen after the exam.
 ## What is the Scaler NSET referral code?
 The code is:
 
-`ARIYD8B6`
+`DEEP6F37`
 
 ## What benefit does the code give?
 It gives **₹500 off the NSET registration fee**.
@@ -203,6 +203,6 @@ So this page is meant to keep everything in one place.
 
 If you are applying and want to save on the registration fee, use:
 
-## `ARIYD8B6`
+## `DEEP6F37`
 
 And if you are still researching whether SST is the right fit, hopefully the guide above gave you a clearer starting point.

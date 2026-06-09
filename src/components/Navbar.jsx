@@ -1,32 +1,39 @@
 import React, { memo } from 'react';
 
-const NAV_ITEMS = ['About SST', 'Experience', 'NSET Guide', 'FAQ'];
+const NAV_ITEMS = [
+  { label: 'Home', target: 'top' },
+  { label: 'Referral Code', target: 'referral' },
+  { label: 'About SST', target: 'about-sst' },
+  { label: 'FAQ', target: 'faq' }
+];
 
 const Navbar = memo(({ onCopy, activeSection }) => (
-  <header className="sticky top-0 z-50 bg-primary-dark/80 backdrop-blur-md border-b border-white/10">
+  <header className="sticky top-0 z-50 bg-white border-b border-border-color shadow-sst">
     <div className="max-w-[1100px] mx-auto w-[calc(100%-40px)] flex flex-col sm:flex-row items-center justify-between py-4 sm:h-16 gap-4 sm:gap-0">
       <a
         href="#top"
-        className="font-heading font-bold text-[1.1rem] text-white flex items-center gap-2.5 tracking-tight hover:scale-[1.02] transition-transform"
+        className="font-heading font-extrabold text-[1.1rem] text-text-primary flex items-center gap-2 hover:scale-[1.01] transition-transform"
       >
-        <span className="w-2 h-2 bg-success rounded-full shadow-[0_0_12px_rgba(34,197,94,0.6)]" />
-        Scaler NSET Guide
+        {/* Blue SST-style square dot */}
+        <span className="w-5 h-5 bg-scaler-blue rounded flex items-center justify-center text-[0.6rem] text-white font-black shrink-0">
+          S
+        </span>
+        <span className="tracking-tight uppercase">Scaler Referral</span>
       </a>
-      <nav className="flex flex-wrap justify-center sm:justify-end gap-2 sm:gap-6 items-center w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
+      <nav className="flex flex-wrap justify-center sm:justify-end gap-2 sm:gap-6 items-center w-full sm:w-auto">
         {NAV_ITEMS.map((item) => {
-          const id = item.split(' ')[0].toLowerCase();
-          const isActive = activeSection === id;
+          const isActive = activeSection === item.target;
           return (
             <a
-              key={item}
-              href={`#${id}`}
-              className={`text-[0.95rem] font-medium transition-colors relative group whitespace-nowrap px-2 sm:px-0 ${
-                isActive ? 'text-primary-light' : 'text-white/70 hover:text-primary-light'
+              key={item.target}
+              href={`#${item.target}`}
+              className={`text-xs sm:text-sm font-medium transition-colors relative group whitespace-nowrap px-2 sm:px-0 py-1 ${
+                isActive ? 'text-scaler-blue font-bold' : 'text-text-secondary hover:text-text-primary'
               }`}
             >
-              {item}
+              {item.label}
               <span
-                className={`absolute -bottom-1 left-0 w-full h-[1px] bg-primary-light transition-transform origin-left ${
+                className={`absolute -bottom-0.5 left-0 w-full h-[1.5px] bg-scaler-blue transition-transform origin-left ${
                   isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                 }`}
               />
@@ -35,9 +42,9 @@ const Navbar = memo(({ onCopy, activeSection }) => (
         })}
         <button
           onClick={onCopy}
-          className="bg-white/10 hover:bg-white/20 text-white px-4 h-10 rounded-md font-semibold text-sm transition-colors border border-white/10 shrink-0 ml-2 hover:scale-[1.02] active:scale-[0.98]"
+          className="bg-scaler-blue hover:bg-scaler-blue-hover text-white px-4 h-9 sm:h-10 rounded-lg font-bold text-xs transition-colors shrink-0 ml-2 hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
         >
-          Get Code
+          Copy Referral Code
         </button>
       </nav>
     </div>
