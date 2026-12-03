@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://scaler-referral-code.vercel.app/sitemap.xml
+Sitemap: https://scaler-nset-referral.vercel.app/sitemap.xml
