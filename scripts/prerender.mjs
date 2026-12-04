@@ -1,0 +1,97 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const ROOT_DIR = process.cwd();
+const DIST_DIR = path.join(ROOT_DIR, 'dist');
+const SSR_DIR = path.join(ROOT_DIR, 'dist-ssr');
+
+function escapeHtmlAttr(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+}
+
+function injectRouteMetadata(template, { html, seo, structuredData }) {
+  const titleEscaped = seo.title.replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  const descAttr = escapeHtmlAttr(seo.description);
+  const titleAttr = escapeHtmlAttr(seo.title);
+  const canonicalAttr = escapeHtmlAttr(seo.canonical);
+  const ogTypeAttr = escapeHtmlAttr(seo.ogType);
+  const jsonLd = JSON.stringify(structuredData);
+
+  let output = template;
+  output = output.replace(/<title>[\s\S]*?<\/title>/, `<title>${titleEscaped}</title>`);
+  output = output.replace(
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
+    `<meta name="description" content="${descAttr}" />`,
+  );
+  output = output.replace(
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/,
+    `<link rel="canonical" href="${canonicalAttr}" />`,
+  );
+  output = output.replace(
+    /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:type" content="${ogTypeAttr}" />`,
+  );
+  output = output.replace(
+    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:url" content="${canonicalAttr}" />`,
+  );
+  output = output.replace(
+    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:title" content="${titleAttr}" />`,
+  );
+  output = output.replace(
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:description" content="${descAttr}" />`,
+  );
+  output = output.replace(
+    /<meta\s+name="twitter:url"\s+content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:url" content="${canonicalAttr}" />`,
+  );
+  output = output.replace(
+    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:title" content="${titleAttr}" />`,
+  );
+  output = output.replace(
+    /<meta\s+name="twitter:description"\s+content="[^"]*"[\s\S]*?\/>/,
+    `<meta name="twitter:description" content="${descAttr}" />`,
+  );
+  output = output.replace(
+    /<script type="application\/ld\+json"><\/script>/,
+    `<script type="application/ld+json">${jsonLd}</script>`,
+  );
+  output = output.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
+
+  return output;
+}
+
+async function run() {
+  const templatePath = path.join(DIST_DIR, 'index.html');
+  const template = await fs.readFile(templatePath, 'utf-8');
+  const serverEntry = await import(pathToFileURL(path.join(SSR_DIR, 'entry-server.js')).href);
+
+  for (const route of serverEntry.ALL_ROUTES) {
+    const rendered = serverEntry.renderRoute(route);
+    const fullHtml = injectRouteMetadata(template, rendered);
+
+    const outPath =
+      route === '/'
+        ? path.join(DIST_DIR, 'index.html')
+        : path.join(DIST_DIR, route.replace(/^\/|\/$/g, ''), 'index.html');
+
+    await fs.mkdir(path.dirname(outPath), { recursive: true });
+    await fs.writeFile(outPath, fullHtml, 'utf-8');
+    console.log(`Prerendered: ${route} -> ${path.relative(ROOT_DIR, outPath)}`);
+  }
+
+  await fs.rm(SSR_DIR, { recursive: true, force: true });
+}
+
+run().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

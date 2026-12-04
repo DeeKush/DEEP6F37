@@ -1,55 +1,69 @@
 import React, { memo } from 'react';
+import { normalizePath } from '../data/guides';
 
-const NAV_ITEMS = [
-  { label: 'Home', target: 'top' },
-  { label: 'Referral Code', target: 'referral' },
-  { label: 'About SST', target: 'about-sst' },
-  { label: 'FAQ', target: 'faq' }
+const NAV_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'Referral Code', href: '/scaler-nset-referral-code/' },
+  { label: 'Registration', href: '/nset-registration-guide/' },
+  { label: 'Exam Guide', href: '/scaler-nset-exam-guide/' },
+  { label: 'SST Review', href: '/scaler-school-of-technology-review/' },
+  { label: 'FAQ', href: '/scaler-nset-faq/' },
 ];
 
-const Navbar = memo(({ onCopy, activeSection }) => (
-  <header className="sticky top-0 z-50 bg-white border-b border-border-color shadow-sst">
-    <div className="max-w-[1100px] mx-auto w-[calc(100%-40px)] flex flex-col sm:flex-row items-center justify-between py-4 sm:h-16 gap-4 sm:gap-0">
-      <a
-        href="#top"
-        className="font-heading font-extrabold text-[1.1rem] text-text-primary flex items-center gap-2 hover:scale-[1.01] transition-transform"
-      >
-        {/* Blue SST-style square dot */}
-        <span className="w-5 h-5 bg-scaler-blue rounded flex items-center justify-center text-[0.6rem] text-white font-black shrink-0">
-          S
-        </span>
-        <span className="tracking-tight uppercase">Scaler Referral</span>
-      </a>
-      <nav className="flex flex-wrap justify-center sm:justify-end gap-2 sm:gap-6 items-center w-full sm:w-auto">
-        {NAV_ITEMS.map((item) => {
-          const isActive = activeSection === item.target;
-          return (
-            <a
-              key={item.target}
-              href={`#${item.target}`}
-              className={`text-xs sm:text-sm font-medium transition-colors relative group whitespace-nowrap px-2 sm:px-0 py-1 ${
-                isActive ? 'text-scaler-blue font-bold' : 'text-text-secondary hover:text-text-primary'
-              }`}
-            >
-              {item.label}
-              <span
-                className={`absolute -bottom-0.5 left-0 w-full h-[1.5px] bg-scaler-blue transition-transform origin-left ${
-                  isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                }`}
-              />
-            </a>
-          );
-        })}
-        <button
-          onClick={onCopy}
-          className="bg-scaler-blue hover:bg-scaler-blue-hover text-white px-4 h-9 sm:h-10 rounded-lg font-bold text-xs transition-colors shrink-0 ml-2 hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+const Navbar = memo(({ onCopy, currentPath, onNavigate }) => {
+  const active = normalizePath(currentPath);
+
+  return (
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border-color shadow-sst">
+      <div className="max-w-[1100px] mx-auto w-[calc(100%-40px)] flex flex-col lg:flex-row items-center justify-between py-3 lg:h-16 gap-3 lg:gap-0">
+        <a
+          href="/"
+          onClick={(e) => onNavigate(e, '/')}
+          className="font-heading font-extrabold text-[1rem] text-text-primary flex items-center gap-2 hover:opacity-90 transition-opacity shrink-0"
         >
-          Copy Referral Code
-        </button>
-      </nav>
-    </div>
-  </header>
-));
+          <span className="w-6 h-6 bg-scaler-blue rounded-md flex items-center justify-center text-xs text-white font-black shrink-0">
+            S
+          </span>
+          <span className="tracking-tight uppercase">Scaler NSET Guide</span>
+        </a>
+        <nav
+          aria-label="Primary navigation"
+          className="flex flex-wrap justify-center lg:justify-end gap-x-4 gap-y-1.5 sm:gap-x-5 items-center w-full lg:w-auto"
+        >
+          {NAV_LINKS.map((item) => {
+            const isActive = active === item.href;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => onNavigate(e, item.href)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`text-xs sm:text-sm font-medium transition-colors relative whitespace-nowrap py-1 ${
+                  isActive
+                    ? 'text-scaler-blue font-bold'
+                    : 'text-text-secondary hover:text-text-primary'
+                }`}
+              >
+                {item.label}
+                {isActive && (
+                  <span className="absolute -bottom-0.5 left-0 w-full h-[2px] bg-scaler-blue rounded-full" />
+                )}
+              </a>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => onCopy('navbar')}
+            aria-label="Copy referral code DEEP6F37"
+            className="bg-scaler-blue hover:bg-scaler-blue-hover text-white px-4 h-9 rounded-lg font-bold text-xs transition-colors shrink-0 ml-1 active:scale-[0.98] cursor-pointer"
+          >
+            Copy DEEP6F37
+          </button>
+        </nav>
+      </div>
+    </header>
+  );
+});
 
 Navbar.displayName = 'Navbar';
 export default Navbar;

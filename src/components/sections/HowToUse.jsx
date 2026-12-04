@@ -1,64 +1,87 @@
 import React, { memo } from 'react';
-import { ExternalLink, UserPlus, Clipboard, Sparkles } from 'lucide-react';
+import { ExternalLink, UserPlus, Clipboard, Sparkles, FileCheck, CheckCircle2 } from 'lucide-react';
 import { REFERRAL_CODE, APPLY_URL } from '../../constants';
 import RevealSection from '../RevealSection';
 
 const STEPS = [
   {
     icon: ExternalLink,
-    title: 'Visit Scaler Website',
-    desc: 'Go to the official Scaler School of Technology admissions site.'
+    title: '1. Visit Official Scaler Portal',
+    desc: 'Open scaler.com/school-of-technology and click Apply Now.',
   },
   {
     icon: UserPlus,
-    title: 'Start NSET Registration',
-    desc: 'Begin filling out your application details and slot preference.'
+    title: '2. Create Applicant Profile',
+    desc: 'Register with your phone number or email and fill in personal details.',
+  },
+  {
+    icon: FileCheck,
+    title: '3. Complete Application & Video Essay',
+    desc: 'Add Class 10/12 details (and JEE/SAT scores if eligible) plus the short video essay.',
   },
   {
     icon: Clipboard,
-    title: 'Enter Referral Code',
-    desc: `Type or paste the code ${REFERRAL_CODE} in the referral field.`
+    title: '4. Enter Referral Code',
+    desc: `On the payment summary screen, enter ${REFERRAL_CODE} in the referral or coupon field.`,
   },
   {
     icon: Sparkles,
-    title: 'Receive ₹500 Discount',
-    desc: 'Confirm the waiver is applied directly before final check.'
-  }
+    title: '5. Verify Updated Fee',
+    desc: 'Confirm any active discount is reflected in the payable total before paying.',
+  },
+  {
+    icon: CheckCircle2,
+    title: '6. Book Your NSET Slot',
+    desc: 'Complete registration checkout and choose your preferred online exam slot.',
+  },
 ];
 
-const HowToUse = memo(() => (
-  <section className="bg-[#F0F5FF] border-b border-border-color">
+const HowToUse = memo(({ onNavigate }) => (
+  <div className="bg-[#F0F5FF]">
     <RevealSection id="how-to-use" num={3} title="How to Use the Referral Code">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {STEPS.map((step, idx) => {
           const Icon = step.icon;
           return (
-            <div 
-              key={idx} 
-              className="bg-bg-card border border-border-color/60 p-6 rounded-2xl flex flex-col relative overflow-hidden shadow-sst hover:border-scaler-blue/30 transition-all duration-200"
+            <div
+              key={idx}
+              className="bg-bg-card border border-border-color/80 p-6 rounded-2xl flex flex-col relative overflow-hidden shadow-sst"
             >
-              {/* timeline-step number */}
-              <div className="absolute top-4 right-6 text-2xl font-black text-scaler-blue/10">
-                0{idx + 1}
-              </div>
-
               <div className="w-9 h-9 rounded-lg bg-scaler-blue/5 text-scaler-blue flex items-center justify-center mb-4 shrink-0">
                 <Icon size={18} />
               </div>
 
-              <h4 className="font-heading text-xs font-bold text-text-primary mb-1.5">
+              <h3 className="font-heading text-sm font-bold text-text-primary mb-1.5">
                 {step.title}
-              </h4>
+              </h3>
 
-              <p className="text-text-secondary text-[0.7rem] leading-relaxed">
-                {step.desc}
-              </p>
+              <p className="text-text-secondary text-xs leading-relaxed">{step.desc}</p>
             </div>
           );
         })}
       </div>
+
+      <div className="mt-8 flex flex-wrap items-center gap-4">
+        <a
+          href={APPLY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-scaler-blue hover:bg-scaler-blue-hover px-4 py-2.5 rounded-lg transition-colors"
+        >
+          Open Official Scaler Portal <ExternalLink size={12} />
+        </a>
+        {onNavigate && (
+          <a
+            href="/nset-registration-guide/"
+            onClick={(e) => onNavigate(e, '/nset-registration-guide/')}
+            className="text-xs font-bold text-scaler-blue hover:underline"
+          >
+            View full NSET registration checklist &amp; pitfalls &rarr;
+          </a>
+        )}
+      </div>
     </RevealSection>
-  </section>
+  </div>
 ));
 
 HowToUse.displayName = 'HowToUse';
