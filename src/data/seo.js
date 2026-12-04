@@ -65,6 +65,7 @@ export function buildStructuredData(pathname) {
       '@type': 'Person',
       '@id': authorId,
       name: AUTHOR_NAME,
+      url: `${CANONICAL_ORIGIN}/#why-trust`,
       description: 'First-year student at Scaler School of Technology in Bengaluru, India.',
       jobTitle: 'Undergraduate Student',
       homeLocation: {
