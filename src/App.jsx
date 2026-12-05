@@ -61,9 +61,7 @@ export default function App({ initialPath }) {
 
   useEffect(() => {
     initAnalytics();
-    const seo = getSeoForPath(currentPath);
-    trackPageView(currentPath, seo.title);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     updateDocumentHead(currentPath);

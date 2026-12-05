@@ -54,6 +54,18 @@
       rel="stylesheet"
     />
 
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8VY2KCD5JP"></script>
+    <script>
+      if (navigator.doNotTrack === '1' || window.doNotTrack === '1') {
+        window['ga-disable-G-8VY2KCD5JP'] = true;
+      }
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8VY2KCD5JP', { anonymize_ip: true });
+    </script>
+
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json"></script>
   </head>

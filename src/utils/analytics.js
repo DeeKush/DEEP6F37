@@ -7,7 +7,13 @@ function isDoNotTrackEnabled() {
 }
 
 export function initAnalytics() {
-  if (initialized || !GA_ID || typeof window === 'undefined' || isDoNotTrackEnabled()) {
+  if (
+    initialized ||
+    typeof window === 'undefined' ||
+    typeof window.gtag === 'function' ||
+    !GA_ID ||
+    isDoNotTrackEnabled()
+  ) {
     return;
   }
 

@@ -1,16 +1,12 @@
 # Analytics & Privacy Documentation
 
 ## Overview
-Event tracking is implemented in [`src/utils/analytics.js`](../src/utils/analytics.js) using an optional, privacy-conscious Google Analytics 4 (GA4) setup.
+Event tracking is configured in [`index.html`](../index.html) (shared across all 7 prerendered HTML pages using GA4 Measurement ID `G-8VY2KCD5JP`) and [`src/utils/analytics.js`](../src/utils/analytics.js).
 
 ## Configuration
-1. Create a GA4 Web data stream in Google Analytics for `https://scaler-nset-referral.vercel.app/`.
-2. Add the Measurement ID (`G-XXXXXXXXXX`) as a **Vercel Environment Variable**:
-   - Key: `VITE_GA_MEASUREMENT_ID`
-   - Environments: `Production`
-3. Trigger a fresh deployment so Vite injects `import.meta.env.VITE_GA_MEASUREMENT_ID` at build time.
-   - No secrets or Measurement IDs are hardcoded in source control.
-   - If `VITE_GA_MEASUREMENT_ID` is unset, tracking functions act as safe no-ops.
+- The Google tag (`gtag.js`, ID `G-8VY2KCD5JP`) is loaded in the shared `<head>` of [`index.html`](../index.html) with `anonymize_ip: true`.
+- Optional override: `VITE_GA_MEASUREMENT_ID` can be set in Vercel Environment Variables if you ever deploy without the static `<head>` tag.
+- No private secrets or API keys are stored in source control.
 
 ## Privacy Safeguards
 - **Do Not Track (DNT) respected**: If `navigator.doNotTrack === '1'` or `window.doNotTrack === '1'`, `gtag.js` is never loaded and no events are sent.
