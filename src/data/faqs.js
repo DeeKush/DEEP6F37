@@ -1,5 +1,5 @@
 import { ADMISSION_URL, OFFICIAL_FAQ_URL, REFERRAL_STATUS, REFERRAL_CODE, REFERRAL_BENEFIT, REFERRAL_CORRECTION } from '../constants.js';
-import { NSET } from './admissions.js';
+import { JANUARY_ROUND, NSET } from './admissions.js';
 import { REFERRAL_PATH } from './guides.js';
 
 export const FAQS = [
@@ -20,6 +20,12 @@ export const FAQS = [
     q: `How much is the Scaler NSET discount with ${REFERRAL_CODE}?`,
     a: `${REFERRAL_BENEFIT}. ${REFERRAL_CORRECTION} ${REFERRAL_STATUS}`,
     link: { label: 'Scaler’s official application fee FAQ', url: OFFICIAL_FAQ_URL },
+  },
+  {
+    id: 'discounted-application-fee',
+    q: `Will ${REFERRAL_CODE} reduce my NSET application fee to ₹500?`,
+    a: `For the January 2027 round, the published standard fee is ${JANUARY_ROUND.applicationFee}. If Scaler approves the full eligible referral discount, the resulting fee would be ₹500. Confirm the final amount in your application before paying.`,
+    link: { label: `See the ${REFERRAL_CODE} checkout guide`, url: REFERRAL_PATH },
   },
   {
     id: 'multiple-applications',

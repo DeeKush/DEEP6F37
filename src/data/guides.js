@@ -16,25 +16,26 @@ const SST_GUIDES = [
     lastReviewed: REFERRAL_REVIEW_DATE,
     showReferral: true,
     navLabel: 'Using a Code',
-    shortTitle: 'Referral Checkout Help',
-    title: 'How to Use a Scaler NSET Referral Code | Checkout Help',
+    shortTitle: 'DEEP6F37 Checkout Guide',
+    title: `How to Use ${REFERRAL_CODE} | Scaler NSET ${REFERRAL_DISCOUNT_PERCENT}% Off`,
     metaDescription:
       `Learn how to apply DEEP6F37 at Scaler NSET checkout for ${REFERRAL_DISCOUNT_PERCENT}% off the application fee if eligible and check your payable amount.`,
-    h1: 'How to Use a Referral Code at Scaler NSET Checkout',
+    h1: `How to Use ${REFERRAL_CODE} at Scaler NSET Checkout`,
     answerFirst: {
-      question: 'Where do I enter a Scaler NSET referral code?',
-      answer: `If your official Scaler checkout shows a referral or coupon field, enter the code before paying and review the resulting total. The student code is ${REFERRAL_CODE}, with ${REFERRAL_BENEFIT.toLowerCase()}. ${REFERRAL_STATUS}`,
+      question: `How much is the NSET application fee with ${REFERRAL_CODE}?`,
+      answer: `Use ${REFERRAL_CODE} for ${REFERRAL_BENEFIT}. At the published ${JANUARY_ROUND.applicationFee} fee for the January 2027 round, an eligible applicant would pay ₹500 if the full discount is applied. Enter the code in the official application fee screen before paying. ${REFERRAL_STATUS}`,
     },
     highlights: [
       { label: 'Published January fee', value: JANUARY_ROUND.applicationFee },
       { label: 'Referral benefit', value: `${REFERRAL_DISCOUNT_PERCENT}% for eligible referrals` },
+      { label: 'Fee if full discount applies', value: '₹500' },
     ],
     sections: [
       {
         heading: 'How to check a code before you pay',
         ordered: [
           'Open the official Scaler application and complete the required profile fields to reach the application fee summary.',
-          'If Scaler shows a coupon field and confirms that your application is eligible, paste the code exactly as issued and apply it.',
+          `If Scaler shows a coupon field and confirms that your application is eligible, paste ${REFERRAL_CODE} exactly as shown and apply it.`,
           'Review the fee summary and final payable amount. Continue only if you are comfortable with the amount shown.',
         ],
       },
@@ -57,6 +58,7 @@ const SST_GUIDES = [
           REFERRAL_CORRECTION,
           'Review the itemised total on the official application before paying.',
         ],
+        link: { label: 'Read Scaler’s published application fee referral policy', url: OFFICIAL_FAQ_URL },
       },
       {
         heading: 'Who sets referral eligibility?',
@@ -102,17 +104,23 @@ const SST_GUIDES = [
           'Pick one project, class or experience that explains your interest in software. Explain what you did and what you learned. Use the prompt and recording limits displayed in your own dashboard.',
         ],
       },
+      {
+        heading: 'Check the referral discount before submitting payment',
+        paragraphs: [`The published January application fee is ${JANUARY_ROUND.applicationFee}. An eligible ${REFERRAL_DISCOUNT_PERCENT}% referral discount with ${REFERRAL_CODE} would reduce that fee to ₹500 if applied by Scaler. Check the fee breakdown and code eligibility at checkout.`],
+        link: { label: `How to apply ${REFERRAL_CODE} and check your NSET fee`, url: REFERRAL_PATH },
+      },
     ],
     sources: [admissionSource, faqSource],
     relatedPaths: [REFERRAL_PATH, '/scaler-nset-exam-guide/', '/scaler-admission-guide/'],
   },
   {
     path: '/scaler-nset-exam-guide/',
+    lastReviewed: '2026-12-19',
     navLabel: 'Exam Guide',
     shortTitle: 'NSET Pattern & Preparation',
     title: `Scaler NSET ${ADMISSION_YEAR} Exam Pattern, Syllabus & Duration`,
     metaDescription:
-      `Prepare for the ${NSET.durationMinutes}-minute online Scaler NSET. See the topics Scaler lists, use a weekly practice plan and find official sample material.`,
+      `Prepare for the ${NSET.durationMinutes}-minute Scaler NSET with worked Maths and Logical Reasoning practice questions, a weekly study plan and official mock test guidance.`,
     h1: 'Scaler NSET Exam Pattern and Preparation',
     answerFirst: {
       question: 'What is the Scaler NSET exam pattern?',
@@ -145,12 +153,32 @@ const SST_GUIDES = [
         ],
       },
       {
+        heading: 'NSET practice questions with worked answers',
+        paragraphs: ['These six original practice exercises cover basic maths and logical reasoning skills. Try them without notes before reading each solution. They are independently written study examples and do not reproduce Scaler’s exam or official mock papers.'],
+        table: {
+          headers: ['Practice question', 'Worked answer'],
+          rows: [
+            ['Algebra: If 3x + 7 = 25, what is x?', 'Subtract 7 from both sides to obtain 3x = 18. Divide by 3 to get x = 6.'],
+            ['Probability: A bag has 3 red and 5 blue balls. What is the probability of drawing two red balls without replacement?', 'Multiply 3/8 by 2/7. The result is 6/56, or 3/28.'],
+            ['Counting: How many distinct three-digit numbers can be formed from 1, 2, 3 and 4 without repeating a digit?', 'There are 4 choices for the first digit, 3 for the second and 2 for the third. Multiply to get 24.'],
+            ['Sequences: Find the next term in 2, 6, 12, 20, 30, assuming consecutive differences continue increasing by 2.', 'The differences are 4, 6, 8 and 10. The next difference is 12, so the next term is 42.'],
+            ['Arrangements: P sits to the left of Q, and R sits to the right of Q. In what order do they sit in a three-seat row?', 'The only valid order from left to right is P, Q, R.'],
+            ['Deduction: Every member of group A belongs to group B. Some members of B belong to C. Must any member of A belong to C?', 'No. The members shared by B and C could all lie outside A. Draw overlapping sets to check the conclusion.'],
+          ],
+        },
+      },
+      {
         heading: 'Where can I find sample questions?',
         paragraphs: [
           'Start with the NSET guide on Scaler’s admissions page. Scaler says its preparation material and mock tests are available in the applicant dashboard after you complete the application and select an exam slot.',
           'Check the year and publisher on anything labelled a previous-year paper before using it to judge the current format.',
         ],
-        link: { label: 'Find the official NSET guide on Scaler’s admissions page', url: ADMISSION_URL },
+        link: { label: 'Find the official NSET guide on Scaler’s admissions page', url: ADMISSION_URL, resource: 'official_nset_guide' },
+      },
+      {
+        heading: 'Register for the NSET and get access to preparation material',
+        paragraphs: [`Before paying the application fee, check whether you qualify for the ${REFERRAL_DISCOUNT_PERCENT}% NSET referral benefit with ${REFERRAL_CODE}. After completing the application and choosing a test slot, look for official practice material in your applicant dashboard.`],
+        link: { label: `Check the ${REFERRAL_CODE} referral and NSET application fee`, url: REFERRAL_PATH },
       },
     ],
     sources: [admissionSource, faqSource],
@@ -269,8 +297,8 @@ const SST_GUIDES = [
     lastReviewed: REFERRAL_REVIEW_DATE,
     navLabel: 'FAQ',
     shortTitle: 'Scaler NSET FAQ',
-    title: 'Scaler NSET FAQ | Attempts, Interviews & Application Questions',
-    metaDescription: 'Quick answers about Scaler NSET retakes, interviews, prep materials, referral eligibility and where to check official application details.',
+    title: `Scaler NSET FAQ ${ADMISSION_YEAR} | Fees, Retakes & Exam Answers`,
+    metaDescription: `Find answers about NSET exam duration, retakes, official mock tests, and the eligible ${REFERRAL_DISCOUNT_PERCENT}% application fee referral discount with ${REFERRAL_CODE}.`,
     h1: 'Scaler NSET Frequently Asked Questions',
     answerFirst: {
       question: 'Can I retake Scaler NSET?',

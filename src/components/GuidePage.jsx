@@ -130,7 +130,7 @@ const GuidePage = memo(({ guide, onCopy, copiedCode, onNavigate }) => {
                   onClick={section.link.url.startsWith('/') ? (e) => onNavigate(e, section.link.url) : undefined}
                   data-cta-location="guide_content"
                   data-programme={section.link.programme || guide.programme}
-                  data-preparation-resource={section.link.resource || (guide.path === '/scaler-nset-exam-guide/' ? 'official_nset_guide' : undefined)}
+                  data-preparation-resource={section.link.resource}
                   data-contact={section.link.contact ? 'true' : undefined}
                   className="inline-block font-semibold text-scaler-blue underline"
                 >
