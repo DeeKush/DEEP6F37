@@ -281,6 +281,7 @@ const SST_GUIDES = [
           'If shortlisted, prepare for two interview rounds. Scaler describes the first as AI-led and the second as led by a tech professional.',
           'Check the applicant dashboard for the admission decision and any scholarship information.',
         ],
+        link: { label: 'NSET registration checklist', url: '/nset-registration-guide/' },
       },
     ],
     sources: [admissionSource, faqSource],
