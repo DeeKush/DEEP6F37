@@ -19,7 +19,17 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 9rem;
+  }
+  @media (min-width: 1024px) {
+    html { scroll-padding-top: 5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-scaler-blue);
+    outline-offset: 3px;
   }
   body {
     background-color: var(--color-bg-primary);

@@ -53,7 +53,7 @@ const Navbar = memo(({ onCopy, currentPath, onNavigate }) => {
           })}
           <button
             type="button"
-            onClick={() => onCopy('navbar')}
+            onClick={() => onCopy('sst', 'navbar')}
             aria-label="Copy referral code DEEP6F37"
             className="bg-scaler-blue hover:bg-scaler-blue-hover text-white px-4 h-9 rounded-lg font-bold text-xs transition-colors shrink-0 ml-1 active:scale-[0.98] cursor-pointer"
           >

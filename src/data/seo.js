@@ -1,163 +1,110 @@
 import {
-  CANONICAL_ORIGIN,
-  CANONICAL_URL,
-  OG_IMAGE_URL,
-  AUTHOR_NAME,
-  PUBLISHED_ISO,
-  MODIFIED_ISO,
-  REFERRAL_CODE,
-} from '../constants';
-import { HOME_FAQS } from './faqs';
-import { getGuideByPath, normalizePath } from './guides';
+  AUTHOR_NAME, CANONICAL_ORIGIN, CANONICAL_URL, OG_IMAGE_URL, SITE_NAME, REFERRAL_CODE,
+} from '../constants.js';
+import { ADMISSION_YEAR } from './admissions.js';
+import { getGuideByPath, normalizePath } from './guides.js';
 
 export const HOME_SEO = {
   path: '/',
-  title: `Scaler NSET Referral Code 2026 – ₹500 Off | ${REFERRAL_CODE}`,
-  description: `Looking for a Scaler NSET referral code? Check ${REFERRAL_CODE}, understand how referral discounts work, and follow our NSET registration guide.`,
+  title: `Scaler NSET Referral Code ${ADMISSION_YEAR} | ${REFERRAL_CODE}`,
+  description: `Find student referral code ${REFERRAL_CODE}, see what to verify at checkout, and check Scaler’s published NSET dates, application fee and exam format.`,
   canonical: CANONICAL_URL,
   ogType: 'website',
-  headline: `Scaler NSET Referral Code 2026 – ₹500 Off | ${REFERRAL_CODE}`,
-  breadcrumbName: 'Scaler NSET Referral Code 2026',
-  includeFaqSchema: true,
+  image: OG_IMAGE_URL,
+  imageAlt: 'Independent NSET student referral guide',
+  lastModified: '2026-12-19',
+  indexable: true,
 };
 
 export function getSeoForPath(pathname) {
-  const normalized = normalizePath(pathname);
-  if (normalized === '/') {
-    return HOME_SEO;
-  }
-
-  const guide = getGuideByPath(normalized);
+  const guide = getGuideByPath(pathname);
   if (!guide) {
-    return HOME_SEO;
+    if (normalizePath(pathname) === '/') return HOME_SEO;
+    return { ...HOME_SEO, title: 'Page not found | Scaler NSET Referral Guide', description: 'Explore the NSET applicant guides.', canonical: `${CANONICAL_ORIGIN}${normalizePath(pathname)}`, indexable: false };
   }
-
+  const date = guide.lastReviewed;
   return {
     path: guide.path,
     title: guide.title,
     description: guide.metaDescription,
     canonical: `${CANONICAL_ORIGIN}${guide.path}`,
     ogType: 'article',
+    image: OG_IMAGE_URL,
+    imageAlt: 'Independent NSET student referral guide',
+    lastModified: date,
+    indexable: true,
+    parentPath: guide.parentPath,
     headline: guide.h1,
     breadcrumbName: guide.shortTitle,
-    includeFaqSchema: Boolean(guide.includeFullFaq),
   };
 }
 
 export function buildStructuredData(pathname) {
   const seo = getSeoForPath(pathname);
-  const websiteId = `${CANONICAL_ORIGIN}/#website`;
-  const authorId = `${CANONICAL_ORIGIN}/#author`;
+  const websiteId = `${CANONICAL_URL}#website`;
+  const authorId = `${CANONICAL_URL}#author`;
   const webpageId = `${seo.canonical}#webpage`;
-  const articleId = `${seo.canonical}#article`;
+  const page = {
+    '@type': 'WebPage',
+    '@id': webpageId,
+    url: seo.canonical,
+    name: seo.title,
+    description: seo.description,
+    isPartOf: { '@id': websiteId },
+    inLanguage: 'en-IN',
+    dateModified: seo.lastModified,
+  };
 
   const graph = [
     {
       '@type': 'WebSite',
       '@id': websiteId,
       url: CANONICAL_URL,
-      name: `Scaler NSET Referral Guide (${REFERRAL_CODE})`,
-      description:
-        'Independent student guide to the Scaler NSET referral code DEEP6F37, registration steps, exam pattern, and Scaler School of Technology experience.',
-      inLanguage: 'en',
+      name: SITE_NAME,
+      inLanguage: 'en-IN',
     },
     {
       '@type': 'Person',
       '@id': authorId,
       name: AUTHOR_NAME,
-      url: `${CANONICAL_ORIGIN}/#why-trust`,
-      description: 'First-year student at Scaler School of Technology in Bengaluru, India.',
-      jobTitle: 'Undergraduate Student',
-      homeLocation: {
-        '@type': 'Place',
-        name: 'Bengaluru, India',
-      },
-      knowsAbout: [
-        'Scaler School of Technology',
-        'National Scaler Entrance Test (NSET)',
-        'Software Engineering',
-      ],
+      url: `${CANONICAL_URL}#why-trust`,
     },
-    {
-      '@type': 'WebPage',
-      '@id': webpageId,
-      url: seo.canonical,
-      name: seo.title,
-      description: seo.description,
-      isPartOf: { '@id': websiteId },
-      inLanguage: 'en',
-      datePublished: PUBLISHED_ISO,
-      dateModified: MODIFIED_ISO,
-    },
-    {
-      '@type': 'Article',
-      '@id': articleId,
-      isPartOf: { '@id': webpageId },
-      headline: seo.headline,
-      description: seo.description,
-      inLanguage: 'en',
-      mainEntityOfPage: { '@id': webpageId },
-      datePublished: PUBLISHED_ISO,
-      dateModified: MODIFIED_ISO,
-      image: OG_IMAGE_URL,
-      author: { '@id': authorId },
-      publisher: { '@id': authorId },
-      about: [
-        {
-          '@type': 'EducationalOrganization',
-          name: 'Scaler School of Technology',
-          url: 'https://www.scaler.com/school-of-technology',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'National Scaler Entrance Test (NSET)',
-        },
-      ],
-    },
+    page,
   ];
 
-  const breadcrumbItems = [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Scaler NSET Referral Code',
-      item: CANONICAL_URL,
-    },
-  ];
+  if (!seo.indexable) return { '@context': 'https://schema.org', '@graph': [] };
 
   if (seo.path !== '/') {
-    breadcrumbItems.push({
-      '@type': 'ListItem',
-      position: 2,
-      name: seo.breadcrumbName,
-      item: seo.canonical,
-    });
-  }
+    const breadcrumbId = `${seo.canonical}#breadcrumb`;
+    page.breadcrumb = { '@id': breadcrumbId };
+    if (seo.ogType === 'article') {
+      graph.push({
+        '@type': 'Article',
+        '@id': `${seo.canonical}#article`,
+        headline: seo.headline,
+        description: seo.description,
+        mainEntityOfPage: { '@id': webpageId },
+        dateModified: seo.lastModified,
+        image: seo.image,
+        author: { '@id': authorId },
+        inLanguage: 'en-IN',
+      });
+    }
 
-  graph.push({
-    '@type': 'BreadcrumbList',
-    '@id': `${seo.canonical}#breadcrumb`,
-    itemListElement: breadcrumbItems,
-  });
-
-  if (seo.includeFaqSchema) {
+    const parents = [{ '@type': 'ListItem', position: 1, name: 'Home', item: CANONICAL_URL }];
+    if (seo.parentPath) {
+      const parent = getGuideByPath(seo.parentPath);
+      parents.push({ '@type': 'ListItem', position: 2, name: parent.shortTitle, item: `${CANONICAL_ORIGIN}${parent.path}` });
+    }
     graph.push({
-      '@type': 'FAQPage',
-      '@id': `${seo.canonical}#faq`,
-      isPartOf: { '@id': webpageId },
-      mainEntity: HOME_FAQS.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.a,
-        },
-      })),
+      '@type': 'BreadcrumbList',
+      '@id': breadcrumbId,
+      itemListElement: [
+        ...parents,
+        { '@type': 'ListItem', position: parents.length + 1, name: seo.breadcrumbName, item: seo.canonical },
+      ],
     });
   }
 
-  return {
-    '@context': 'https://schema.org',
-    '@graph': graph,
-  };
+  return { '@context': 'https://schema.org', '@graph': graph };
 }

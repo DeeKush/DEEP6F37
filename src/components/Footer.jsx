@@ -1,7 +1,6 @@
 import React, { memo } from 'react';
-import { LAST_VERIFIED, APPLY_URL, ADMISSION_URL, OFFICIAL_FAQ_URL, AUTHOR_NAME } from '../constants';
+import { LAST_REVIEWED_LABEL, APPLY_URL, ADMISSION_URL, OFFICIAL_FAQ_URL, AUTHOR_NAME } from '../constants';
 import { GUIDE_ROUTES } from '../data/guides';
-import { trackEvent } from '../utils/analytics';
 
 const Footer = memo(({ onNavigate }) => (
   <footer className="py-12 border-t border-border-color bg-bg-secondary text-xs text-text-secondary">
@@ -17,7 +16,7 @@ const Footer = memo(({ onNavigate }) => (
           Written by {AUTHOR_NAME}, a first-year student at Scaler School of Technology in Bengaluru, India, to help NSET applicants understand the registration flow and check referral code DEEP6F37.
         </p>
         <p className="text-xs text-text-secondary">
-          Last Reviewed: <strong className="text-text-primary font-bold">{LAST_VERIFIED}</strong>
+          Last Reviewed: <strong className="text-text-primary font-bold">{LAST_REVIEWED_LABEL}</strong>
         </p>
       </div>
 
@@ -55,16 +54,18 @@ const Footer = memo(({ onNavigate }) => (
             href={APPLY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('external_link_click', { url: APPLY_URL })}
+            data-cta-location="footer"
+            data-programme="sst"
             className="hover:text-scaler-blue transition-colors"
           >
-            Official SST Website
+            Official SST Application
           </a>
           <a
             href={ADMISSION_URL}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('external_link_click', { url: ADMISSION_URL })}
+            data-cta-location="footer"
+            data-programme="sst"
             className="hover:text-scaler-blue transition-colors"
           >
             SST Admission Process
@@ -73,7 +74,8 @@ const Footer = memo(({ onNavigate }) => (
             href={OFFICIAL_FAQ_URL}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent('external_link_click', { url: OFFICIAL_FAQ_URL })}
+            data-cta-location="footer"
+            data-programme="sst"
             className="hover:text-scaler-blue transition-colors"
           >
             Official SST FAQs

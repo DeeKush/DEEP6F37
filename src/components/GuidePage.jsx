@@ -1,17 +1,17 @@
 import React, { memo } from 'react';
-import { Copy, Check, ExternalLink, ChevronRight, CalendarCheck, UserCheck } from 'lucide-react';
+import { ExternalLink, ChevronRight, CalendarCheck, UserCheck } from 'lucide-react';
 import {
-  REFERRAL_CODE,
-  APPLY_URL,
-  LAST_VERIFIED,
+  LAST_REVIEWED_LABEL,
   AUTHOR_NAME,
   AUTHOR_ROLE,
 } from '../constants';
 import { GUIDE_ROUTES } from '../data/guides';
-import { trackEvent } from '../utils/analytics';
 import FAQ from './sections/FAQ';
+import ReferralCard from './ReferralCard';
 
-const GuidePage = memo(({ guide, onCopy, hasCopied, onNavigate }) => {
+const GuidePage = memo(({ guide, onCopy, copiedCode, onNavigate }) => {
+  const parentGuide = GUIDE_ROUTES.find((item) => item.path === guide.parentPath);
+  const date = guide.lastReviewed;
   const relatedGuides = (guide.relatedPaths || [])
     .map((path) => GUIDE_ROUTES.find((g) => g.path === path))
     .filter(Boolean);
@@ -19,9 +19,9 @@ const GuidePage = memo(({ guide, onCopy, hasCopied, onNavigate }) => {
   return (
     <article className="bg-bg-primary">
       {/* Header & Answer-First Section */}
-      <section className="py-10 md:py-16 border-b border-border-color bg-bg-primary">
-        <div className="max-w-[960px] mx-auto w-[calc(100%-40px)] space-y-6">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-text-secondary">
+      <section className="py-6 md:py-16 border-b border-border-color bg-bg-primary">
+        <div className="max-w-[960px] mx-auto w-[calc(100%-40px)] space-y-4 sm:space-y-6">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-text-secondary">
             <a
               href="/"
               onClick={(e) => onNavigate(e, '/')}
@@ -30,13 +30,14 @@ const GuidePage = memo(({ guide, onCopy, hasCopied, onNavigate }) => {
               Home
             </a>
             <ChevronRight size={13} />
-            <span className="text-text-primary font-semibold">{guide.shortTitle}</span>
+            {parentGuide && <>
+              <a href={parentGuide.path} onClick={(e) => onNavigate(e, parentGuide.path)} className="hover:underline">{parentGuide.shortTitle}</a>
+              <ChevronRight aria-hidden="true" size={13} />
+            </>}
+            <span className="text-text-primary font-semibold" aria-current="page">{guide.shortTitle}</span>
           </nav>
 
           <div>
-            <span className="text-xs font-bold tracking-widest text-scaler-blue uppercase block mb-2">
-              {guide.eyebrow}
-            </span>
             <h1 className="font-heading text-[clamp(1.9rem,4vw,2.9rem)] font-extrabold text-text-primary tracking-tight leading-[1.12]">
               {guide.h1}
             </h1>
@@ -49,10 +50,13 @@ const GuidePage = memo(({ guide, onCopy, hasCopied, onNavigate }) => {
             </span>
             <span className="inline-flex items-center gap-1.5">
               <CalendarCheck size={14} className="text-scaler-blue" />
-              Last Reviewed: {LAST_VERIFIED}
+              Last reviewed <time dateTime={date}>{LAST_REVIEWED_LABEL}</time>
             </span>
           </div>
 
+          {guide.showReferral && (
+            <ReferralCard programme={guide.programme} copiedCode={copiedCode} onCopy={onCopy} location="referral_guide" />
+          )}
           {/* Answer-First AEO Card */}
           <div className="rounded-xl border border-scaler-blue/20 bg-[#F0F5FF]/70 p-5 space-y-2">
             <h2 className="font-heading text-sm sm:text-base font-bold text-text-primary">
@@ -82,42 +86,6 @@ const GuidePage = memo(({ guide, onCopy, hasCopied, onNavigate }) => {
             </div>
           )}
 
-          {/* Compact Referral Conversion Strip */}
-          <div className="bg-bg-secondary border border-border-color rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="text-center sm:text-left">
-              <span className="text-[0.65rem] font-bold uppercase tracking-wider text-text-secondary block">
-                NSET Referral Code
-              </span>
-              <span className="font-code text-xl sm:text-2xl font-extrabold text-text-primary tracking-widest">
-                {REFERRAL_CODE}
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-2.5 w-full sm:w-auto">
-              <button
-                type="button"
-                onClick={() => onCopy(`guide_${guide.path}`)}
-                aria-label={`Copy referral code ${REFERRAL_CODE}`}
-                className="flex-1 sm:flex-initial h-10 px-4 rounded-lg bg-scaler-blue hover:bg-scaler-blue-hover text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-              >
-                {hasCopied ? <Check size={13} /> : <Copy size={13} />}
-                {hasCopied ? 'Code Copied!' : 'Copy Referral Code'}
-              </button>
-              <a
-                href={APPLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackEvent('click_registration', {
-                    placement: `guide_${guide.path}`,
-                    destination: APPLY_URL,
-                  })
-                }
-                className="flex-1 sm:flex-initial h-10 px-4 rounded-lg bg-white border border-border-color hover:bg-bg-primary text-text-primary text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
-              >
-                Official Registration <ExternalLink size={12} />
-              </a>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -156,8 +124,22 @@ const GuidePage = memo(({ guide, onCopy, hasCopied, onNavigate }) => {
                 </ul>
               )}
 
+              {section.link && (
+                <a
+                  href={section.link.url}
+                  onClick={section.link.url.startsWith('/') ? (e) => onNavigate(e, section.link.url) : undefined}
+                  data-cta-location="guide_content"
+                  data-programme={section.link.programme || guide.programme}
+                  data-preparation-resource={section.link.resource || (guide.path === '/scaler-nset-exam-guide/' ? 'official_nset_guide' : undefined)}
+                  data-contact={section.link.contact ? 'true' : undefined}
+                  className="inline-block font-semibold text-scaler-blue underline"
+                >
+                  {section.link.label}
+                </a>
+              )}
+
               {section.table && (
-                <div className="overflow-x-auto bg-white border border-border-color rounded-2xl shadow-sst">
+                <div className="overflow-x-auto bg-white border border-border-color rounded-2xl shadow-sst" role="region" aria-label={section.heading} tabIndex={0}>
                   <table className="w-full text-left border-collapse text-xs sm:text-sm">
                     <thead>
                       <tr className="bg-bg-secondary border-b border-border-color">
@@ -199,17 +181,17 @@ const GuidePage = memo(({ guide, onCopy, hasCopied, onNavigate }) => {
               <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-text-primary">
                 All Questions &amp; Answers
               </h2>
-              <FAQ standalone />
+              <FAQ standalone onNavigate={onNavigate} />
             </div>
           )}
 
           {/* Authoritative Sources & Editorial Note */}
-          <div className="bg-white border border-border-color rounded-2xl p-6 space-y-4 shadow-sst">
+          {guide.sources.length > 0 && <div className="bg-white border border-border-color rounded-2xl p-6 space-y-4 shadow-sst">
             <h2 className="font-heading text-base font-bold text-text-primary">
               Official Sources &amp; Editorial Note
             </h2>
             <p className="text-xs text-text-secondary leading-relaxed">
-              This page is written independently by {AUTHOR_NAME} ({AUTHOR_ROLE}). Admission rules, NSET format, fees, and referral terms can change—verify current policies directly via Scaler’s official pages:
+              Use the official sources to confirm current information and terms.
             </p>
             <ul className="flex flex-wrap gap-3 text-xs">
               {guide.sources.map((src) => (
@@ -218,7 +200,8 @@ const GuidePage = memo(({ guide, onCopy, hasCopied, onNavigate }) => {
                     href={src.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => trackEvent('external_link_click', { url: src.url })}
+                    data-cta-location="guide_sources"
+                    data-programme={guide.programme}
                     className="inline-flex items-center gap-1 text-scaler-blue font-semibold hover:underline"
                   >
                     {src.label} <ExternalLink size={11} />
@@ -226,7 +209,7 @@ const GuidePage = memo(({ guide, onCopy, hasCopied, onNavigate }) => {
                 </li>
               ))}
             </ul>
-          </div>
+          </div>}
 
           {/* Related Guides */}
           {relatedGuides.length > 0 && (
@@ -242,9 +225,6 @@ const GuidePage = memo(({ guide, onCopy, hasCopied, onNavigate }) => {
                     onClick={(e) => onNavigate(e, rel.path)}
                     className="bg-white border border-border-color hover:border-scaler-blue/50 rounded-xl p-4 shadow-sst transition-colors"
                   >
-                    <span className="text-[0.65rem] font-bold uppercase tracking-wider text-scaler-blue block mb-1">
-                      {rel.eyebrow}
-                    </span>
                     <span className="font-heading text-xs font-bold text-text-primary block">
                       {rel.shortTitle} &rarr;
                     </span>

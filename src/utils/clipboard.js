@@ -10,8 +10,9 @@ export async function copyToClipboard(text) {
 
   if (typeof document === 'undefined') return false;
 
+  const textarea = document.createElement('textarea');
+  const previousFocus = document.activeElement;
   try {
-    const textarea = document.createElement('textarea');
     textarea.value = text;
     textarea.setAttribute('readonly', '');
     textarea.style.position = 'fixed';
@@ -20,10 +21,11 @@ export async function copyToClipboard(text) {
     document.body.appendChild(textarea);
     textarea.select();
     textarea.setSelectionRange(0, text.length);
-    const copied = document.execCommand('copy');
-    document.body.removeChild(textarea);
-    return copied;
+    return document.execCommand('copy');
   } catch {
     return false;
+  } finally {
+    textarea.remove();
+    previousFocus?.focus?.({ preventScroll: true });
   }
 }

@@ -1,24 +1,9 @@
-# Analytics & Privacy Documentation
+# NSET Analytics
 
-## Overview
-Event tracking is configured in [`index.html`](../index.html) (shared across all 7 prerendered HTML pages using GA4 Measurement ID `G-8VY2KCD5JP`) and [`src/utils/analytics.js`](../src/utils/analytics.js).
+The existing GA4 measurement ID is the default in src/utils/analytics.js, optionally overridden via VITE_GA_MEASUREMENT_ID. GA initializes once, honors DNT and queues local test events without production network calls.
 
-## Configuration
-- The Google tag (`gtag.js`, ID `G-8VY2KCD5JP`) is loaded in the shared `<head>` of [`index.html`](../index.html) with `anonymize_ip: true`.
-- Optional override: `VITE_GA_MEASUREMENT_ID` can be set in Vercel Environment Variables if you ever deploy without the static `<head>` tag.
-- No private secrets or API keys are stored in source control.
+Events include page_view, programme_viewed (sst), referral_code_copied, copy_referral_code (legacy), apply_now_click, click_registration (legacy), referral_instructions_view, preparation_resource_click, faq_expand, outbound_official_link_click, external_link_click (legacy), and view_registration_guide.
 
-## Privacy Safeguards
-- **Do Not Track (DNT) respected**: If `navigator.doNotTrack === '1'` or `window.doNotTrack === '1'`, `gtag.js` is never loaded and no events are sent.
-- **IP anonymization**: `anonymize_ip: true` is configured on initialization.
-- **No PII**: Events only record non-identifying UI interactions (`placement`, `question`, `url`, `page_path`). The referral code `DEEP6F37` is a public guide code, never treated as user-identifying data.
+Properties include programme_id, programme_name, source_page, cta_location, public referral code and the controlled official link URL when relevant. Compare new events and their legacy aliases separately to avoid double counts. Disable enhanced measurement history page changes in GA4 when manual SPA page views are active.
 
-## Tracked Events
-| Event Name | Trigger | Parameters |
-| --- | --- | --- |
-| `page_view` | Initial load & client route navigation | `page_path`, `page_title` |
-| `copy_referral_code` | Clicking any Copy button (`navbar`, `hero`, `final_cta`, `mobile_sticky`, `guide_*`) | `placement`, `success` |
-| `click_registration` | Clicking official Scaler registration links | `placement`, `destination` |
-| `view_registration_guide` | Clicking registration guide link from hero card | `placement` |
-| `faq_expand` | Expanding an accordion `<details>` FAQ item | `question` |
-| `external_link_click` | Clicking footer or official source links | `url` |
+Funnel: organic landing → code copied → official application opened → legitimately confirmed provider referral when available. Custom events include no applicant PII.

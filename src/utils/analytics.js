@@ -1,32 +1,21 @@
-const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID;
-let initialized = false;
+const GA_ID = import.meta.env?.VITE_GA_MEASUREMENT_ID?.trim() || 'G-8VY2KCD5JP';
 
 function isDoNotTrackEnabled() {
-  if (typeof navigator === 'undefined') return false;
   return navigator.doNotTrack === '1' || window.doNotTrack === '1';
 }
 
 export function initAnalytics() {
-  if (
-    initialized ||
-    typeof window === 'undefined' ||
-    typeof window.gtag === 'function' ||
-    !GA_ID ||
-    isDoNotTrackEnabled()
-  ) {
-    return;
-  }
+  if (typeof window === 'undefined' || isDoNotTrackEnabled() || window.gtag) return;
 
-  initialized = true;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() {
     window.dataLayer.push(arguments);
   };
   window.gtag('js', new Date());
-  window.gtag('config', GA_ID, {
-    anonymize_ip: true,
-    send_page_view: false,
-  });
+  window.gtag('config', GA_ID, { send_page_view: false });
+
+  // Keep local QA events in the queue without sending them to production GA4.
+  if (['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) return;
 
   const script = document.createElement('script');
   script.async = true;
@@ -35,15 +24,13 @@ export function initAnalytics() {
 }
 
 export function trackEvent(eventName, params = {}) {
-  if (typeof window === 'undefined' || isDoNotTrackEnabled()) return;
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', eventName, params);
-  }
-}
+  if (typeof window === 'undefined' || isDoNotTrackEnabled() || !window.gtag) return;
 
-export function trackPageView(path, title) {
-  trackEvent('page_view', {
-    page_path: path,
-    page_title: title,
+  const pathname = window.location.pathname;
+  const pagePath = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  window.gtag('event', eventName, {
+    page_path: pagePath,
+    page_location: `${window.location.origin}${pagePath}`,
+    ...params,
   });
 }

@@ -9,6 +9,7 @@ import {
   CheckCircle,
   BookOpen,
 } from 'lucide-react';
+import { NSET, ELIGIBILITY } from '../../data/admissions';
 import { GUIDE_ROUTES } from '../../data/guides';
 import RevealSection from '../RevealSection';
 
@@ -36,17 +37,17 @@ const SST_HIGHLIGHTS = [
   {
     icon: Compass,
     title: 'Official Eligibility & Fast-Track',
-    desc: 'General criteria include max age 20 (as of July 1) and min 60% in Grade 12 Math; qualifying JEE Main (92+ %ile) or SAT (1430+) scores can fast-track to interviews.',
+    desc: `Scaler’s admissions page lists the following criteria for 2027: ${ELIGIBILITY.age}, ${ELIGIBILITY.maths}. The admissions guide explains where to check borderline cases and fast-track criteria.`,
   },
 ];
 
 const AboutSstNset = memo(({ onNavigate }) => (
-  <RevealSection id="about-sst" num={4} title="SST Experience, NSET Exam & Deep-Dive Guides">
+  <RevealSection id="about-sst" title="Life at SST and the NSET Exam">
     <div className="space-y-12">
       <div className="max-w-[80ch] text-text-secondary text-sm leading-relaxed space-y-4">
         <p>
           <strong className="text-text-primary">Scaler School of Technology (SST)</strong> is a 4-year residential undergraduate computer science program in Bengaluru. Admission runs primarily through the{' '}
-          <strong className="text-text-primary">National Scaler Entrance Test (NSET)</strong> followed by personal interview rounds.
+          <strong className="text-text-primary">{NSET.name} (NSET)</strong> followed by personal interview rounds.
         </p>
         <p>
           Below is a balanced overview from my first year at SST, followed by dedicated guides covering registration, exam strategy, admissions, and campus life.
@@ -83,23 +84,23 @@ const AboutSstNset = memo(({ onNavigate }) => (
           <div className="flex items-center gap-3">
             <HelpCircle className="text-scaler-blue" size={20} />
             <h3 className="font-heading text-base font-bold text-text-primary">
-              NSET Written Exam Structure (120 Minutes Online)
+              NSET Exam Format
             </h3>
           </div>
           <p className="text-text-secondary text-xs sm:text-sm leading-relaxed">
-            NSET evaluates quantitative reasoning and problem solving across two tracks (up to 3 attempts per academic year):
+            Scaler describes a {NSET.durationMinutes}-minute online test covering {NSET.subjects}. Use the examples below as practice topics.
           </p>
           <ul className="space-y-2 text-xs">
             <li className="flex items-start gap-2.5">
               <CheckCircle className="text-success shrink-0 mt-0.5" size={14} />
               <span>
-                <strong className="text-text-primary">Mathematics:</strong> Algebra, probability, permutations &amp; combinations, number theory, and logarithms. Carries an individual section cutoff.
+                <strong className="text-text-primary">Mathematics:</strong> Algebra, probability, permutations &amp; combinations, number theory, and logarithms.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
               <CheckCircle className="text-success shrink-0 mt-0.5" size={14} />
               <span>
-                <strong className="text-text-primary">Logical Reasoning &amp; Aptitude:</strong> Puzzles, pattern deduction, and analytical speed to boost overall score.
+                <strong className="text-text-primary">Logical Reasoning &amp; Aptitude:</strong> Puzzles, pattern deduction and analytical reasoning.
               </span>
             </li>
           </ul>
@@ -108,14 +109,11 @@ const AboutSstNset = memo(({ onNavigate }) => (
         <div className="bg-bg-secondary p-6 sm:p-8 rounded-2xl border border-border-color shadow-sst space-y-4">
           <h3 className="font-heading text-base font-bold text-text-primary flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-scaler-blue" />
-            Interviews &amp; Referral Application
+            NSET Interviews
           </h3>
           <p className="text-text-secondary text-xs sm:text-sm leading-relaxed">
-            After written clearance (or qualifying JEE/SAT fast-track scores), candidates attend personal interview rounds—typically two structured interviews (some students have had three depending on evaluation flow).
+            Scaler describes two rounds for shortlisted applicants, one AI-led and one with a tech professional.
           </p>
-          <div className="p-4 rounded-xl bg-scaler-blue/5 border border-scaler-blue/10 text-xs text-text-secondary leading-relaxed">
-            <strong className="text-text-primary">Checkout Reminder:</strong> Referral code <span className="font-code font-bold text-text-primary">DEEP6F37</span> applies only to the registration fee summary—verify the discounted payable amount before completing payment.
-          </div>
         </div>
       </div>
 
@@ -124,11 +122,11 @@ const AboutSstNset = memo(({ onNavigate }) => (
         <div className="flex items-center gap-2 border-b border-border-color pb-3">
           <BookOpen size={18} className="text-scaler-blue" />
           <h3 className="font-heading text-lg font-bold text-text-primary">
-            Explore Dedicated Scaler NSET &amp; SST Guides
+            Scaler NSET and SST Guides
           </h3>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {GUIDE_ROUTES.map((guide) => (
+          {GUIDE_ROUTES.filter((guide) => guide.programme === 'sst').map((guide) => (
             <a
               key={guide.path}
               href={guide.path}
@@ -136,9 +134,6 @@ const AboutSstNset = memo(({ onNavigate }) => (
               className="group bg-white border border-border-color hover:border-scaler-blue/50 p-5 rounded-xl shadow-sst transition-colors flex flex-col justify-between gap-2"
             >
               <div>
-                <span className="text-[0.65rem] font-bold uppercase tracking-wider text-scaler-blue block mb-1">
-                  {guide.eyebrow}
-                </span>
                 <h4 className="font-heading text-sm font-bold text-text-primary group-hover:text-scaler-blue transition-colors">
                   {guide.shortTitle}
                 </h4>

@@ -1,3 +1,5 @@
+> Historical strategy. Refer to SEO_AUDIT.md and SEO_ROADMAP.md for current verified facts and campaign terms.
+
 # Organic Growth, Indexing & Community Distribution Guide
 
 ## 1. Search Console & Webmaster Setup

@@ -1,13 +1,13 @@
 import React, { memo } from 'react';
 import { ExternalLink, UserPlus, Clipboard, Sparkles, FileCheck, CheckCircle2 } from 'lucide-react';
-import { REFERRAL_CODE, APPLY_URL } from '../../constants';
+import { APPLY_URL } from '../../constants';
 import RevealSection from '../RevealSection';
 
 const STEPS = [
   {
     icon: ExternalLink,
     title: '1. Visit Official Scaler Portal',
-    desc: 'Open scaler.com/school-of-technology and click Apply Now.',
+    desc: 'Open Scaler’s official application to create or access your account.',
   },
   {
     icon: UserPlus,
@@ -16,29 +16,29 @@ const STEPS = [
   },
   {
     icon: FileCheck,
-    title: '3. Complete Application & Video Essay',
-    desc: 'Add Class 10/12 details (and JEE/SAT scores if eligible) plus the short video essay.',
+    title: '3. Complete the Application',
+    desc: 'Add your academic details and any qualifying JEE Main or SAT scores.',
   },
   {
     icon: Clipboard,
-    title: '4. Enter Referral Code',
-    desc: `On the payment summary screen, enter ${REFERRAL_CODE} in the referral or coupon field.`,
+    title: '4. Look for a Coupon Field',
+    desc: 'If your checkout has a coupon field, check eligibility with Scaler before applying a code.',
   },
   {
     icon: Sparkles,
-    title: '5. Verify Updated Fee',
-    desc: 'Confirm any active discount is reflected in the payable total before paying.',
+    title: '5. Review the Total',
+    desc: 'Check the payable amount on Scaler’s fee summary before submitting payment.',
   },
   {
     icon: CheckCircle2,
     title: '6. Book Your NSET Slot',
-    desc: 'Complete registration checkout and choose your preferred online exam slot.',
+    desc: 'Follow the dashboard steps for the video essay and exam booking.',
   },
 ];
 
 const HowToUse = memo(({ onNavigate }) => (
   <div className="bg-[#F0F5FF]">
-    <RevealSection id="how-to-use" num={3} title="How to Use the Referral Code">
+    <RevealSection id="how-to-use" title="How to Apply for Scaler NSET">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {STEPS.map((step, idx) => {
           const Icon = step.icon;
@@ -64,6 +64,7 @@ const HowToUse = memo(({ onNavigate }) => (
       <div className="mt-8 flex flex-wrap items-center gap-4">
         <a
           href={APPLY_URL}
+          data-cta-location="application_steps"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-scaler-blue hover:bg-scaler-blue-hover px-4 py-2.5 rounded-lg transition-colors"

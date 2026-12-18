@@ -1,180 +1,150 @@
 import {
-  REFERRAL_CODE,
-  APPLY_URL,
-  ADMISSION_URL,
-  OFFICIAL_FAQ_URL,
-  CS_AI_URL,
-} from '../constants';
+  REFERRAL_CODE, REFERRAL_STATUS, SCHOOL_URL, LAST_REVIEWED_DATE,
+  ADMISSION_URL, OFFICIAL_FAQ_URL, REFERRAL_TERMS_URL, CS_AI_URL,
+} from '../constants.js';
+import { REFERRALS } from './referrals.js';
+import { ADMISSION_YEAR, ELIGIBILITY, JANUARY_ROUND, NSET } from './admissions.js';
 
-export const GUIDE_ROUTES = [
+export const REFERRAL_PATH = REFERRALS.sst.referralPath;
+
+const admissionSource = { label: 'Scaler’s official admissions page', url: ADMISSION_URL };
+const faqSource = { label: 'Scaler’s official SST FAQ', url: OFFICIAL_FAQ_URL };
+
+const SST_GUIDES = [
   {
-    path: '/scaler-nset-referral-code/',
-    navLabel: 'Referral Code',
-    shortTitle: 'Scaler NSET Referral Code',
-    title: 'Scaler NSET Referral Code (DEEP6F37) — How It Works & Terms',
+    path: REFERRAL_PATH,
+    showReferral: true,
+    navLabel: 'Using a Code',
+    shortTitle: 'Referral Checkout Help',
+    title: 'How to Use a Scaler NSET Referral Code | Checkout Help',
     metaDescription:
-      'Learn how the independent student referral code DEEP6F37 works for Scaler NSET registration, standard fee vs discount terms, and checkout verification steps.',
-    eyebrow: 'Referral Code Guide',
-    h1: `Scaler NSET Referral Code: ${REFERRAL_CODE}`,
+      'See where to check for a Scaler NSET coupon field, what to do if DEEP6F37 is rejected, and how to confirm the payable amount before submitting payment.',
+    h1: 'How to Use a Referral Code at Scaler NSET Checkout',
     answerFirst: {
-      question: 'What is the Scaler NSET referral code and how does it work?',
-      answer: `The referral code shared on this independent student guide is ${REFERRAL_CODE}. When active and eligible for your NSET application, student referral codes have commonly reduced the standard ₹1,000 NSET registration fee by up to ₹500 at checkout. Always confirm the discounted total on the official payment summary before paying.`,
+      question: 'Where do I enter a Scaler NSET referral code?',
+      answer: `If your official Scaler checkout shows a referral or coupon field, enter the code before paying and review the resulting total. The student code discussed here is ${REFERRAL_CODE}. ${REFERRAL_STATUS}`,
     },
     highlights: [
-      { label: 'Referral Code', value: REFERRAL_CODE },
-      { label: 'Standard NSET Fee', value: '₹1,000 (verify on official portal)' },
-      { label: 'Typical Student Waiver', value: 'Up to ₹500 when active' },
-      { label: 'Maintained By', value: 'Deepak (SST Student, Bengaluru)' },
+      { label: 'Published January fee', value: JANUARY_ROUND.applicationFee },
+      { label: 'Code status', value: 'Unverified for this round' },
     ],
     sections: [
       {
-        heading: 'How NSET Student Referral Codes Work',
-        paragraphs: [
-          'Scaler School of Technology uses student referral codes and promotional coupon campaigns during the NSET registration checkout step. Entering a valid referral code in the registration summary is designed to apply a fee waiver before you complete payment.',
-          `This guide features ${REFERRAL_CODE}, shared independently by a current SST student. It is not an official Scaler coupon portal, and referral terms—including eligibility for repeat attempts or specific intake rounds—are determined solely by Scaler.`,
+        heading: 'How to check a code before you pay',
+        ordered: [
+          'Open the official Scaler application and complete the required profile fields to reach the application fee summary.',
+          'If Scaler shows a coupon field and confirms that your application is eligible, paste the code exactly as issued and apply it.',
+          'Review the fee summary and final payable amount. Continue only if you are comfortable with the amount shown.',
         ],
       },
       {
-        heading: 'Before You Pay: What to Verify at Checkout',
-        bullets: [
-          'Confirm you are on the official scaler.com/school-of-technology application domain.',
-          `Enter ${REFERRAL_CODE} in the "Referral Code" or "Apply Coupon" field before selecting a payment method.`,
-          'Verify that the fee summary visibly updates (for example, showing ₹500 instead of ₹1,000) before authorizing payment.',
-          'Remember that referral codes only affect the registration fee—they do not influence NSET test scoring, interview evaluation, or admission decisions.',
-        ],
-      },
-      {
-        heading: 'Comparing Registration With vs. Without a Code',
+        heading: 'What if the code is rejected or the total stays the same?',
         table: {
-          headers: ['Aspect', 'Without Referral Code', `With Code (${REFERRAL_CODE})`],
+          headers: ['What you see', 'What to check'],
           rows: [
-            ['Registration Fee', 'Standard ₹1,000 fee', 'Reduced fee (up to ₹500 off when active)'],
-            ['NSET Syllabus & Difficulty', 'Identical for all applicants', 'Identical for all applicants'],
-            ['Admission Evaluation', 'Based strictly on NSET & interviews', 'Based strictly on NSET & interviews'],
-            ['Checkout Verification', 'Pay standard amount', 'Confirm discount appears before payment'],
+            ['No coupon field', 'Confirm you are on the application fee screen. Ask Scaler whether your round or application path accepts codes.'],
+            ['Invalid or expired code', 'Check for extra spaces and confirm eligibility and validity with Scaler.'],
+            ['Accepted code, same total', 'Review the itemised fee summary. Ask Scaler to clarify the payable amount before submitting payment.'],
+            ['Payment already submitted', 'Contact Scaler support through your applicant dashboard for help with the transaction.'],
           ],
         },
       },
+      {
+        heading: 'Who sets referral eligibility?',
+        paragraphs: [
+          'Scaler’s public referral policy says public sharing may affect eligibility. Ask Scaler which terms apply to your NSET round and whether publicly shared student codes qualify.',
+        ],
+      },
     ],
-    sources: [
-      { label: 'Official Scaler School of Technology Website', url: APPLY_URL },
-      { label: 'Official SST Admission Process', url: ADMISSION_URL },
-      { label: 'Official SST FAQs', url: OFFICIAL_FAQ_URL },
-    ],
-    relatedPaths: [
-      '/nset-registration-guide/',
-      '/scaler-nset-exam-guide/',
-      '/scaler-nset-faq/',
-    ],
+    sources: [admissionSource, { label: 'Scaler’s public referral policy', url: REFERRAL_TERMS_URL }],
+    relatedPaths: ['/nset-registration-guide/', '/scaler-admission-guide/', '/scaler-nset-faq/'],
   },
   {
     path: '/nset-registration-guide/',
-    navLabel: 'Registration Guide',
-    shortTitle: 'NSET Registration Guide',
-    title: 'How to Register for Scaler NSET & Apply a Referral Code (Step-by-Step)',
+    navLabel: 'Registration',
+    shortTitle: 'NSET Registration Checklist',
+    title: 'How to Register for Scaler NSET 2027 | Application Checklist',
     metaDescription:
-      'Step-by-step NSET registration guide: profile setup, academic details, video essay, where to enter referral code DEEP6F37, and fee verification before checkout.',
-    eyebrow: 'Registration Walkthrough',
-    h1: 'Scaler NSET Registration Guide',
+      'Follow Scaler’s NSET application process from applicant profile and application fee to video essay and test booking.',
+    h1: 'Scaler NSET Registration Checklist',
     answerFirst: {
-      question: 'Where do I enter a referral code during NSET registration?',
-      answer: `Create your applicant profile on the official Scaler School of Technology portal, complete your personal and academic details, and look for the "Apply Coupon" or "Referral Code" box on the NSET registration payment summary screen before paying. Enter ${REFERRAL_CODE} and verify the updated fee.`,
+      question: 'How do I register for Scaler NSET?',
+      answer: `Open Scaler’s official application, complete your profile and academic details, and review the application fee. Scaler lists ${JANUARY_ROUND.applicationFee} for the ${JANUARY_ROUND.name}. Follow the dashboard instructions for the video essay and test booking.`,
     },
     highlights: [
-      { label: 'Portal', value: 'scaler.com/school-of-technology' },
-      { label: 'Code Field Location', value: 'Payment Summary / Checkout' },
-      { label: 'Required Docs', value: 'Class 10 & 12 details, Video Essay' },
-      { label: 'Referral Code', value: REFERRAL_CODE },
+      { label: 'Application portal', value: 'scaler.com' },
+      { label: 'What to prepare', value: 'Academic details and video essay' },
+      { label: 'January application fee', value: JANUARY_ROUND.applicationFee },
     ],
     sections: [
       {
-        heading: '6-Step NSET Registration Checklist',
+        heading: 'Application checklist',
         ordered: [
-          'Open the official Scaler School of Technology portal and click "Apply Now".',
-          'Sign up using your email address or mobile number to create your applicant dashboard.',
-          'Fill in personal details, Class 10 and Class 12 academic records (minimum 60% in Grade 12 Mathematics per official eligibility criteria), and any JEE Main / SAT scores if applying via fast-track.',
-          'Record and submit the short motivational video essay requested in the application form.',
-          `On the NSET fee payment summary page, locate the referral or coupon code field and enter ${REFERRAL_CODE}.`,
-          'Confirm the discounted registration fee is displayed on screen before completing payment and booking your online NSET slot.',
+          'Start your application on Scaler and follow the sign-in or sign-up prompts.',
+          'Have your Class 10 and Class 12 academic details and any eligible JEE Main or SAT scores ready when filling in your profile.',
+          'Review the application and the fee summary. If a coupon field is available, see the checkout help guide before paying.',
+          'Follow the dashboard instructions to record your video essay and book an NSET slot if your application requires the test.',
         ],
       },
       {
-        heading: 'Common Registration Pitfalls to Avoid',
-        bullets: [
-          'Do not pay before checking whether the referral discount line item has updated your payable amount.',
-          'Keep your Class 10/12 marksheets and a quiet space ready before recording your application video essay.',
-          'Double-check whether you qualify for JEE Main (92+ overall percentile or 95+ in Math/Physics) or SAT (1430+) fast-track screening, which can route eligible applicants directly toward interviews.',
+        heading: 'What should I have ready for my video essay?',
+        paragraphs: [
+          'Pick one project, class or experience that explains your interest in software. Explain what you did and what you learned. Use the prompt and recording limits displayed in your own dashboard.',
         ],
       },
     ],
-    sources: [
-      { label: 'Official Scaler School of Technology Portal', url: APPLY_URL },
-      { label: 'Official SST Admission Page', url: ADMISSION_URL },
-    ],
-    relatedPaths: [
-      '/scaler-nset-referral-code/',
-      '/scaler-nset-exam-guide/',
-      '/scaler-admission-guide/',
-    ],
+    sources: [admissionSource, faqSource],
+    relatedPaths: [REFERRAL_PATH, '/scaler-nset-exam-guide/', '/scaler-admission-guide/'],
   },
   {
     path: '/scaler-nset-exam-guide/',
     navLabel: 'Exam Guide',
-    shortTitle: 'NSET Exam Guide',
-    title: 'Scaler NSET Exam Pattern, Syllabus, Difficulty & Preparation Strategy',
+    shortTitle: 'NSET Pattern & Preparation',
+    title: `Scaler NSET ${ADMISSION_YEAR} Exam Pattern, Syllabus & Duration`,
     metaDescription:
-      'Independent student guide to the Scaler NSET exam pattern (120 min, Math + Logical Reasoning), section cutoff tips, attempts, and preparation advice.',
-    eyebrow: 'Exam Strategy',
-    h1: 'Scaler NSET Exam & Preparation Guide',
+      `Prepare for the ${NSET.durationMinutes}-minute online Scaler NSET. See the topics Scaler lists, use a weekly practice plan and find official sample material.`,
+    h1: 'Scaler NSET Exam Pattern and Preparation',
     answerFirst: {
-      question: 'What is in the Scaler NSET exam and how difficult is it?',
-      answer:
-        'NSET is a 120-minute (2-hour) online entrance and scholarship test covering Mathematics and Logical Reasoning & Aptitude. From first-hand student experience, the Mathematics section can be fairly challenging and carries an individual cutoff, while strong Logical Reasoning performance boosts your overall score.',
+      question: 'What is the Scaler NSET exam pattern?',
+      answer: `Scaler describes NSET as a ${NSET.durationMinutes}-minute online test covering ${NSET.subjects}. Check the official guide and your dashboard for the format, rules and materials for your slot.`,
     },
     highlights: [
-      { label: 'Exam Mode', value: 'Online (120 minutes)' },
-      { label: 'Core Tracks', value: 'Mathematics & Logical Reasoning' },
-      { label: 'Attempts', value: 'Up to 3 per academic year' },
-      { label: 'Fast-Track Option', value: 'JEE Main / SAT (when eligible)' },
+      { label: 'Exam mode', value: `Online, ${NSET.durationMinutes} minutes` },
+      { label: 'Subjects', value: NSET.subjects },
+      { label: 'Attempts', value: `Up to ${NSET.annualAttempts} per academic year` },
     ],
     sections: [
       {
-        heading: 'NSET Format & Key Topics',
+        heading: 'What should I practise for NSET?',
         table: {
-          headers: ['Section / Track', 'Focus Areas', 'Student Strategy Note'],
+          headers: ['Area', 'Practice examples', 'What to review'],
           rows: [
-            [
-              'Mathematics',
-              'Permutations & Combinations, Probability, Number Theory, Logarithms & Exponents, Sets, Statistics, Ratio & Proportions',
-              'Do not neglect Math—there is an individual Math cutoff alongside overall score.',
-            ],
-            [
-              'Logical Reasoning & Aptitude',
-              'Puzzle deduction, analytical sequences, pattern recognition, quantitative reasoning',
-              'High-scoring opportunity if you practice timed accuracy and structured elimination.',
-            ],
+            ['Mathematics', 'Algebra, probability, counting and number problems', 'Write each step and note where an assumption or arithmetic error changed your answer.'],
+            ['Logical Reasoning', 'Sequences, arrangements and multi-clue puzzles', 'Represent the clues in a diagram, then verify that every rule holds.'],
           ],
         },
+        paragraphs: ['These are study suggestions. Scaler’s latest preparation guide is the source for the published syllabus and test instructions.'],
       },
       {
-        heading: 'How to Prepare Effectively (From a Current SST Student)',
-        bullets: [
-          'Prioritize Mathematics fundamentals and timed problem solving rather than memorizing formulas.',
-          'Practice Logical Reasoning puzzles under strict time limits to protect both speed and accuracy.',
-          'Even though coding is not the main part of the written NSET paper, clear structured thinking helps significantly in the post-exam interview rounds.',
-          'Remember that candidates can take up to 3 NSET attempts in an academic year to improve their score if needed (confirm current intake limits on Scaler’s official portal).',
+        heading: 'A one-week NSET practice plan',
+        ordered: [
+          'Days 1–2: Try one short set per subject. Record each mistake as a knowledge gap, a misread question or a time-management problem.',
+          'Days 3–5: Rework the two most frequent errors, then solve similar problems without notes.',
+          `Day 6: Block ${NSET.durationMinutes} minutes and work through a mixed set. Use the instructions on the official mock when available.`,
+          'Day 7: Redo missed questions before reading solutions. Choose one topic per subject for the following week.',
         ],
       },
+      {
+        heading: 'Where can I find sample questions?',
+        paragraphs: [
+          'Start with the NSET guide on Scaler’s admissions page. Scaler says its preparation material and mock tests are available in the applicant dashboard after you complete the application and select an exam slot.',
+          'Check the year and publisher on anything labelled a previous-year paper before using it to judge the current format.',
+        ],
+        link: { label: 'Find the official NSET guide on Scaler’s admissions page', url: ADMISSION_URL },
+      },
     ],
-    sources: [
-      { label: 'Official SST Admission & NSET Overview', url: ADMISSION_URL },
-      { label: 'Official SST CS & AI Program', url: CS_AI_URL },
-    ],
-    relatedPaths: [
-      '/scaler-admission-guide/',
-      '/nset-registration-guide/',
-      '/scaler-school-of-technology-review/',
-    ],
+    sources: [admissionSource, faqSource],
+    relatedPaths: ['/scaler-admission-guide/', '/nset-registration-guide/', '/scaler-nset-faq/'],
   },
   {
     path: '/scaler-school-of-technology-review/',
@@ -183,7 +153,6 @@ export const GUIDE_ROUTES = [
     title: 'Scaler School of Technology Student Review — Honest Campus & Curriculum Notes',
     metaDescription:
       'Balanced first-hand review of Scaler School of Technology Bengaluru by a current student: software-first curriculum, hostel, campus, fees, and pros vs cons.',
-    eyebrow: 'First-Hand Experience',
     h1: 'Scaler School of Technology: Honest Student Review',
     answerFirst: {
       question: 'Is Scaler School of Technology worth it?',
@@ -200,7 +169,7 @@ export const GUIDE_ROUTES = [
       {
         heading: 'What I Like as a First-Year Student',
         paragraphs: [
-          'The environment at SST is heavily oriented around coding, software projects, and problem solving. A large share of students actively spend time building projects and sharpening programming skills, which creates a motivating peer circle.',
+          'The environment at SST is heavily oriented around coding, software projects, and problem solving. In my first year, I found peers who spent time building projects and practising programming.',
           'Unlike many traditional engineering programs that front-load unrelated first-year coursework, the curriculum starts early with practical computer science and software development concepts.',
         ],
       },
@@ -210,7 +179,7 @@ export const GUIDE_ROUTES = [
           'Campus size: Relatively compact compared to sprawling traditional university campuses, with a calm and green surrounding neighborhood.',
           'Hostel commute: Located roughly 1.5 km from campus, keeping daily travel straightforward.',
           'Room options: Double, triple, and double-large configurations—not huge, but structured comfortably with natural windows.',
-          'Fitness & food: Students receive Cult gym passes with nearby gyms available, and multiple food vendors allow choosing plans or opting out based on preference.',
+          'Fitness & food: In my first year I had access to Cult gym passes and multiple food vendors. Ask Scaler which arrangements apply to your batch.',
         ],
       },
       {
@@ -243,94 +212,68 @@ export const GUIDE_ROUTES = [
       },
     ],
     sources: [
-      { label: 'Official Scaler School of Technology', url: APPLY_URL },
+      { label: 'Official Scaler School of Technology', url: SCHOOL_URL },
       { label: 'Official SST CS & AI Curriculum', url: CS_AI_URL },
     ],
     relatedPaths: [
       '/scaler-admission-guide/',
       '/scaler-nset-exam-guide/',
-      '/scaler-nset-referral-code/',
+      '/scaler-nset-faq/',
     ],
   },
   {
     path: '/scaler-admission-guide/',
-    navLabel: 'Admission Guide',
-    shortTitle: 'SST Admission Guide',
-    title: 'Scaler School of Technology Admission Guide — Eligibility, NSET & Interviews',
-    metaDescription:
-      'Complete overview of Scaler School of Technology admissions: age & Class 12 Math eligibility, NSET vs JEE/SAT fast-track, and personal interview rounds.',
-    eyebrow: 'Admissions Overview',
-    h1: 'Scaler School of Technology Admission Guide',
+    navLabel: 'Admissions',
+    shortTitle: 'SST Admission Dates & Eligibility',
+    title: `Scaler School of Technology Admission ${ADMISSION_YEAR} | Dates & Eligibility`,
+    metaDescription: 'Check the Scaler School of Technology January 2027 application deadline, NSET date and fee, eligibility, JEE/SAT fast-track and interview stages.',
+    h1: `Scaler School of Technology Admission ${ADMISSION_YEAR}`,
     answerFirst: {
-      question: 'How does admission to Scaler School of Technology work?',
-      answer:
-        'Admission follows three stages: submitting the online application (academic records + video essay), qualifying through either NSET or eligible JEE Main / SAT fast-track scores, and clearing personal interview rounds assessing problem-solving, communication, and tech alignment.',
+      question: 'When is the January 2027 NSET?',
+      answer: `Scaler lists ${JANUARY_ROUND.examDate} as the NSET date for the ${JANUARY_ROUND.name}, with an application deadline of ${JANUARY_ROUND.deadline} and a standard application fee of ${JANUARY_ROUND.applicationFee}. Check the official admissions page for current rounds and availability.`,
     },
-    highlights: [
-      { label: 'Age Limit', value: 'Max 20 years (as of July 1)' },
-      { label: 'Academic Criteria', value: 'Min 60% in Grade 12 Math' },
-      { label: 'Fast-Track', value: 'JEE Main 92+ %ile / SAT 1430+' },
-      { label: 'Interviews', value: 'Personal interview rounds' },
-    ],
     sections: [
       {
-        heading: 'Admission Stages Explained',
-        ordered: [
-          'Online Application & Video Essay: Submit personal details, Grade 10/12 academic records, and a short motivational video essay on the official SST portal.',
-          'Entrance Screening (NSET or Fast-Track): Take the 120-minute online NSET exam (Mathematics & Logical Reasoning), or apply via qualifying JEE Main (92+ overall percentile, or 95+ in Mathematics/Physics) or SAT (1430+) scores.',
-          'Personal Interviews: Shortlisted applicants attend personal interview rounds. Official guidance describes a two-stage interview flow covering problem solving, conceptual clarity, and motivation; in practice, some applicants (including cohorts I observed) have had two interviews while others experienced a third round depending on evaluation flow.',
-          'Final Offer & Scholarship Decision: Admissions and any scholarship awards are communicated based on holistic application, test, and interview performance.',
+        heading: 'Who is eligible to apply?',
+        bullets: [
+          `Age: ${ELIGIBILITY.age}, per Scaler’s admissions page.`,
+          `Academics: Scaler’s admissions page lists ${ELIGIBILITY.maths.toLowerCase()}. The official FAQ says above 60%, so confirm with Scaler if your score is exactly 60%.`,
+          `Fast-track: Scaler lists ${ELIGIBILITY.fastTrack} for direct interview consideration.`,
         ],
       },
       {
-        heading: 'Note on Official Verification',
-        paragraphs: [
-          'Admission cutoffs, fast-track percentile thresholds, and scholarship brackets can be updated by Scaler School of Technology for each incoming batch. Always confirm the latest eligibility rules on Scaler’s official admission page before applying.',
+        heading: 'How does admission work?',
+        ordered: [
+          'Submit the online application and follow Scaler’s dashboard prompts for the fee, video essay and scheduling.',
+          `Take the ${NSET.durationMinutes}-minute online NSET or use the fast-track route if eligible.`,
+          'If shortlisted, prepare for two interview rounds. Scaler describes the first as AI-led and the second as led by a tech professional.',
+          'Check the applicant dashboard for the admission decision and any scholarship information.',
         ],
       },
     ],
-    sources: [
-      { label: 'Official SST Admission Process', url: ADMISSION_URL },
-      { label: 'Official Scaler School of Technology Portal', url: APPLY_URL },
-    ],
-    relatedPaths: [
-      '/nset-registration-guide/',
-      '/scaler-nset-exam-guide/',
-      '/scaler-school-of-technology-review/',
-    ],
+    sources: [admissionSource, faqSource],
+    relatedPaths: ['/nset-registration-guide/', '/scaler-nset-exam-guide/', '/scaler-school-of-technology-review/'],
   },
   {
     path: '/scaler-nset-faq/',
     navLabel: 'FAQ',
     shortTitle: 'Scaler NSET FAQ',
-    title: 'Scaler NSET & Referral Code FAQ — Answers for Applicants (DEEP6F37)',
-    metaDescription:
-      'Answers to common questions about the Scaler NSET referral code DEEP6F37, registration fee discounts, NSET syllabus, interviews, and official admission links.',
-    eyebrow: 'Frequently Asked Questions',
-    h1: 'Scaler NSET & Referral Code FAQ',
+    title: 'Scaler NSET FAQ | Attempts, Interviews & Application Questions',
+    metaDescription: 'Quick answers about Scaler NSET retakes, interviews, prep materials, referral eligibility and where to check official application details.',
+    h1: 'Scaler NSET Frequently Asked Questions',
     answerFirst: {
-      question: 'Where can I get verified answers about Scaler NSET and referral code DEEP6F37?',
-      answer: `Below are factual, concise answers covering how referral code ${REFERRAL_CODE} works during NSET checkout, current fee expectations, NSET Mathematics & Logical Reasoning format, interview rounds, and links to official Scaler admission pages.`,
+      question: 'Can I retake Scaler NSET?',
+      answer: `Scaler says applicants can take NSET up to ${NSET.annualAttempts} times in an academic year. Check the applicant dashboard for booking options and Scaler’s admissions page for the current rules.`,
     },
     includeFullFaq: true,
-    highlights: [
-      { label: 'Referral Code', value: REFERRAL_CODE },
-      { label: 'Exam Duration', value: '120 minutes (Online)' },
-      { label: 'Core Subjects', value: 'Math & Logical Reasoning' },
-      { label: 'Author', value: 'Deepak (SST Student)' },
-    ],
     sections: [],
-    sources: [
-      { label: 'Official Scaler School of Technology', url: APPLY_URL },
-      { label: 'Official SST Admissions', url: ADMISSION_URL },
-      { label: 'Official SST FAQs', url: OFFICIAL_FAQ_URL },
-    ],
-    relatedPaths: [
-      '/scaler-nset-referral-code/',
-      '/nset-registration-guide/',
-      '/scaler-nset-exam-guide/',
-    ],
+    sources: [admissionSource, faqSource],
+    relatedPaths: [REFERRAL_PATH, '/nset-registration-guide/', '/scaler-nset-exam-guide/'],
   },
+];
+
+export const GUIDE_ROUTES = [
+  ...SST_GUIDES.map((guide) => ({ programme: 'sst', lastReviewed: LAST_REVIEWED_DATE, ...guide })),
 ];
 
 export function getGuideByPath(pathname) {
