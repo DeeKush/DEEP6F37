@@ -249,7 +249,7 @@ export default function App({ initialPath }) {
             <button
               type="button"
               onClick={() => handleCopy(programme, 'mobile_sticky')}
-              aria-label={`Copy referral code ${activeReferral.code}`}
+              aria-label={copiedCode === activeReferral.code ? `Copied ${activeReferral.code}` : `Copy ${activeReferral.code}`}
               className="min-h-11 px-3 rounded-lg bg-scaler-blue hover:bg-scaler-blue-hover text-white text-xs font-bold flex items-center gap-1.5 transition-colors active:scale-95 cursor-pointer shadow-sm"
             >
               {copiedCode === activeReferral.code ? <Check size={12} /> : <Copy size={12} />}

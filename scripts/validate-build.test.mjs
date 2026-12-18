@@ -39,7 +39,7 @@ test('referral availability and code configuration', async () => {
   assert.match(homepage, /<title>Scaler NSET Referral Code 2027 [|] 50% Off [|] DEEP6F37<\/title>/);
   assert.doesNotMatch(homepage, /<title>[^<]*60%/i);
   const html = await readHtml(REFERRALS.sst.referralPath);
-  assert.match(html, /Copy referral code DEEP6F37/);
+  assert.match(html, /Copy code DEEP6F37/);
   assert.match(html, /scaler\.com\/school-of-technology\/application/);
   for (const route of ['/scaler-sst/', '/nset-preparation/', '/the-delta/', '/the-delta/referral-code/', '/scaler-ssb/', '/scaler-ssb/ssat-referral-code/', '/blog/', '/about/', '/contact/']) {
     assert.equal(getGuideByPath(route), null);
@@ -98,4 +98,8 @@ test('sitemap and robots match indexable routes', async () => {
   const robots = await fs.readFile('dist/robots.txt', 'utf8');
   assert.match(robots, /User-agent: \*\s+Allow: \//);
   assert.ok(robots.includes('Sitemap: ' + CANONICAL_ORIGIN + '/sitemap.xml'));
+  const llms = await fs.readFile('dist/llms.txt', 'utf8');
+  assert.match(llms, /^# Scaler NSET Referral Guide/);
+  for (const route of routes) assert.ok(llms.includes(`](${CANONICAL_ORIGIN}${route})`), route);
+  assert.match(llms, /DEEP6F37.*50%|50%.*DEEP6F37/);
 });

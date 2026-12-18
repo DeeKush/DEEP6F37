@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { ADMISSION_URL, OFFICIAL_FAQ_URL, SITE_NAME } from '../src/constants.js';
 
 const ROOT_DIR = process.cwd();
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
@@ -87,12 +88,14 @@ async function run() {
   const serverEntry = await import(pathToFileURL(path.join(SSR_DIR, 'entry-server.js')).href);
 
   const sitemapEntries = [];
+  const guideEntries = [];
   for (const route of serverEntry.ALL_ROUTES) {
     const rendered = serverEntry.renderRoute(route);
     const fullHtml = injectRouteMetadata(template, rendered);
     sitemapEntries.push(
       `  <url><loc>${escapeHtmlAttr(rendered.seo.canonical)}</loc><lastmod>${rendered.seo.lastModified}</lastmod></url>`,
     );
+    guideEntries.push(`- [${rendered.seo.title}](${rendered.seo.canonical}): ${rendered.seo.description}`);
 
     const outPath =
       route === '/'
@@ -112,6 +115,22 @@ async function run() {
     '',
   ].join('\n');
   await fs.writeFile(path.join(DIST_DIR, 'sitemap.xml'), sitemap, 'utf-8');
+  const llms = [
+    `# ${SITE_NAME}`,
+    '',
+    '> Independent student resource for Scaler School of Technology NSET applicants. Verify fees, eligibility and referral benefits with Scaler before paying.',
+    '',
+    '## Applicant guides',
+    '',
+    ...guideEntries,
+    '',
+    '## Official sources',
+    '',
+    `- [Scaler admissions](${ADMISSION_URL}): Dates, application fees, selection process and eligibility.`,
+    `- [Scaler FAQ](${OFFICIAL_FAQ_URL}): Referral policy and preparation materials.`,
+    '',
+  ].join('\n');
+  await fs.writeFile(path.join(DIST_DIR, 'llms.txt'), llms, 'utf-8');
 
   await fs.rm(SSR_DIR, { recursive: true, force: true });
 }

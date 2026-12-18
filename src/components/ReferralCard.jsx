@@ -31,7 +31,7 @@ export default function ReferralCard({ programme, copiedCode, onCopy, location =
           <button
             type="button"
             onClick={() => onCopy(programme, location)}
-            aria-label={`Copy referral code ${referral.code}`}
+            aria-label={copiedCode === referral.code ? `Code copied: ${referral.code}` : `Copy code ${referral.code}`}
             className="min-h-11 px-4 rounded-lg bg-scaler-blue hover:bg-scaler-blue-hover text-white text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
           >
             {copiedCode === referral.code ? <Check aria-hidden="true" size={15} /> : <Copy aria-hidden="true" size={15} />}
