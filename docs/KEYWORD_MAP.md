@@ -2,7 +2,7 @@
 
 | Route | Primary search intent |
 | --- | --- |
-| / | Scaler NSET referral code 2027 / DEEP6F37 / student referral |
+| / | Scaler NSET referral code 2027 / DEEP6F37 / student referral / eligible 50% NSET application fee discount |
 | /scaler-nset-referral-code/ | How to redeem NSET referral and troubleshoot checkout |
 | /nset-registration-guide/ | NSET registration and application checklist |
 | /scaler-nset-exam-guide/ | NSET syllabus, exam pattern, duration and preparation |

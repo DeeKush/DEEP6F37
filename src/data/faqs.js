@@ -1,4 +1,4 @@
-import { ADMISSION_URL, OFFICIAL_FAQ_URL, REFERRAL_STATUS, REFERRAL_CODE } from '../constants.js';
+import { ADMISSION_URL, OFFICIAL_FAQ_URL, REFERRAL_STATUS, REFERRAL_CODE, REFERRAL_BENEFIT, REFERRAL_CORRECTION } from '../constants.js';
 import { NSET } from './admissions.js';
 import { REFERRAL_PATH } from './guides.js';
 
@@ -17,8 +17,9 @@ export const FAQS = [
   },
   {
     id: 'discount',
-    q: `Does ${REFERRAL_CODE} guarantee a lower application fee?`,
-    a: `${REFERRAL_STATUS} Check the official checkout and ask Scaler about campaign eligibility before paying.`,
+    q: `How much is the Scaler NSET discount with ${REFERRAL_CODE}?`,
+    a: `${REFERRAL_BENEFIT}. ${REFERRAL_CORRECTION} ${REFERRAL_STATUS}`,
+    link: { label: 'Scaler’s official application fee FAQ', url: OFFICIAL_FAQ_URL },
   },
   {
     id: 'multiple-applications',

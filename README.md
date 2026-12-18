@@ -17,7 +17,7 @@ If you are registering for the NSET exam, the referral code is:
 ## Referral Code
 `DEEP6F37`
 
-Verify the code’s eligibility and final payable amount on Scaler’s official checkout.
+The eligible referral benefit is 50% off the NSET application fee. Claims of 60% off for this code are incorrect. Verify the final payable amount on Scaler’s official checkout.
 
 ---
 
@@ -182,7 +182,7 @@ The code is:
 `DEEP6F37`
 
 ## What benefit does the code give?
-Verify the code’s eligibility and final payable amount on Scaler’s official checkout.
+The eligible referral benefit is 50% off the NSET application fee. Claims of 60% off for this code are incorrect. Verify the final payable amount on Scaler’s official checkout.
 
 ---
 

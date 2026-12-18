@@ -1,7 +1,6 @@
 import React, { memo } from 'react';
 import { ExternalLink, ChevronRight, CalendarCheck, UserCheck } from 'lucide-react';
 import {
-  LAST_REVIEWED_LABEL,
   AUTHOR_NAME,
   AUTHOR_ROLE,
 } from '../constants';
@@ -12,6 +11,7 @@ import ReferralCard from './ReferralCard';
 const GuidePage = memo(({ guide, onCopy, copiedCode, onNavigate }) => {
   const parentGuide = GUIDE_ROUTES.find((item) => item.path === guide.parentPath);
   const date = guide.lastReviewed;
+  const reviewedLabel = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
   const relatedGuides = (guide.relatedPaths || [])
     .map((path) => GUIDE_ROUTES.find((g) => g.path === path))
     .filter(Boolean);
@@ -50,7 +50,7 @@ const GuidePage = memo(({ guide, onCopy, copiedCode, onNavigate }) => {
             </span>
             <span className="inline-flex items-center gap-1.5">
               <CalendarCheck size={14} className="text-scaler-blue" />
-              Last reviewed <time dateTime={date}>{LAST_REVIEWED_LABEL}</time>
+              Last reviewed <time dateTime={date}>{reviewedLabel}</time>
             </span>
           </div>
 

@@ -28,6 +28,16 @@ test('only the seven existing NSET routes are published', () => {
 test('referral availability and code configuration', async () => {
   assert.equal(REFERRALS.sst.code, 'DEEP6F37');
   assert.equal(hasReferralCode('sst'), true);
+  assert.match(REFERRALS.sst.verifiedBenefit, /50% off the NSET application fee for eligible referrals/);
+  assert.match(REFERRALS.sst.correction, /60% discount for DEEP6F37 are incorrect/);
+  for (const route of ['/', REFERRALS.sst.referralPath, '/scaler-nset-faq/']) {
+    const page = await readHtml(route);
+    assert.match(page, /50% off the NSET application fee for eligible referrals/i);
+    assert.match(page, /60% discount for DEEP6F37 are incorrect/);
+  }
+  const homepage = await readHtml('/');
+  assert.match(homepage, /<title>Scaler NSET Referral Code 2027 [|] 50% Off [|] DEEP6F37<\/title>/);
+  assert.doesNotMatch(homepage, /<title>[^<]*60%/i);
   const html = await readHtml(REFERRALS.sst.referralPath);
   assert.match(html, /Copy referral code DEEP6F37/);
   assert.match(html, /scaler\.com\/school-of-technology\/application/);

@@ -1,4 +1,7 @@
 // @ts-check
+export const REFERRAL_DISCOUNT_PERCENT = 50;
+export const REFERRAL_REVIEW_DATE = '2026-12-19';
+
 /**
  * @typedef {Object} Referral
  * @property {string} programme
@@ -9,6 +12,7 @@
  * @property {string | null} verifiedBenefit
  * @property {string} disclosure
  * @property {string} status
+ * @property {string} correction
  */
 
 /** @type {Record<'sst', Referral>} */
@@ -18,10 +22,11 @@ export const REFERRALS = {
     code: 'DEEP6F37',
     officialUrl: 'https://www.scaler.com/school-of-technology/application/',
     referralPath: '/scaler-nset-referral-code/',
-    availability: 'unverified',
-    verifiedBenefit: null,
+    availability: 'available',
+    verifiedBenefit: `${REFERRAL_DISCOUNT_PERCENT}% off the NSET application fee for eligible referrals`,
     disclosure: 'Deepak may receive a benefit if Scaler approves a qualifying NSET referral.',
-    status: 'Eligibility, discount and final price for this code are unverified.',
+    status: 'Eligibility and availability depend on Scaler’s current referral terms. Confirm the final fee at official checkout.',
+    correction: 'Claims of a 60% discount for DEEP6F37 are incorrect, including claims on third-party platforms.',
   },
 };
 

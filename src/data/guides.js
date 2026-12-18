@@ -1,8 +1,8 @@
 import {
-  REFERRAL_CODE, REFERRAL_STATUS, SCHOOL_URL, LAST_REVIEWED_DATE,
+  REFERRAL_CODE, REFERRAL_BENEFIT, REFERRAL_CORRECTION, REFERRAL_STATUS, SCHOOL_URL, LAST_REVIEWED_DATE,
   ADMISSION_URL, OFFICIAL_FAQ_URL, REFERRAL_TERMS_URL, CS_AI_URL,
 } from '../constants.js';
-import { REFERRALS } from './referrals.js';
+import { REFERRALS, REFERRAL_DISCOUNT_PERCENT, REFERRAL_REVIEW_DATE } from './referrals.js';
 import { ADMISSION_YEAR, ELIGIBILITY, JANUARY_ROUND, NSET } from './admissions.js';
 
 export const REFERRAL_PATH = REFERRALS.sst.referralPath;
@@ -13,20 +13,21 @@ const faqSource = { label: 'Scaler’s official SST FAQ', url: OFFICIAL_FAQ_URL 
 const SST_GUIDES = [
   {
     path: REFERRAL_PATH,
+    lastReviewed: REFERRAL_REVIEW_DATE,
     showReferral: true,
     navLabel: 'Using a Code',
     shortTitle: 'Referral Checkout Help',
     title: 'How to Use a Scaler NSET Referral Code | Checkout Help',
     metaDescription:
-      'See where to check for a Scaler NSET coupon field, what to do if DEEP6F37 is rejected, and how to confirm the payable amount before submitting payment.',
+      `Learn how to apply DEEP6F37 at Scaler NSET checkout for ${REFERRAL_DISCOUNT_PERCENT}% off the application fee if eligible and check your payable amount.`,
     h1: 'How to Use a Referral Code at Scaler NSET Checkout',
     answerFirst: {
       question: 'Where do I enter a Scaler NSET referral code?',
-      answer: `If your official Scaler checkout shows a referral or coupon field, enter the code before paying and review the resulting total. The student code discussed here is ${REFERRAL_CODE}. ${REFERRAL_STATUS}`,
+      answer: `If your official Scaler checkout shows a referral or coupon field, enter the code before paying and review the resulting total. The student code is ${REFERRAL_CODE}, with ${REFERRAL_BENEFIT.toLowerCase()}. ${REFERRAL_STATUS}`,
     },
     highlights: [
       { label: 'Published January fee', value: JANUARY_ROUND.applicationFee },
-      { label: 'Code status', value: 'Unverified for this round' },
+      { label: 'Referral benefit', value: `${REFERRAL_DISCOUNT_PERCENT}% for eligible referrals` },
     ],
     sections: [
       {
@@ -50,17 +51,26 @@ const SST_GUIDES = [
         },
       },
       {
+        heading: 'How much can I save on NSET registration?',
+        paragraphs: [
+          `Scaler’s official FAQ lists a ${REFERRAL_DISCOUNT_PERCENT}% application fee discount for applicants referred by a Scaler learner. At the published standard fee of ${JANUARY_ROUND.applicationFee}, an eligible applicant receiving that discount would pay ₹500.`,
+          REFERRAL_CORRECTION,
+          'Review the itemised total on the official application before paying.',
+        ],
+      },
+      {
         heading: 'Who sets referral eligibility?',
         paragraphs: [
           'Scaler’s public referral policy says public sharing may affect eligibility. Ask Scaler which terms apply to your NSET round and whether publicly shared student codes qualify.',
         ],
       },
     ],
-    sources: [admissionSource, { label: 'Scaler’s public referral policy', url: REFERRAL_TERMS_URL }],
+    sources: [admissionSource, faqSource, { label: 'Scaler’s public referral policy', url: REFERRAL_TERMS_URL }],
     relatedPaths: ['/nset-registration-guide/', '/scaler-admission-guide/', '/scaler-nset-faq/'],
   },
   {
     path: '/nset-registration-guide/',
+    lastReviewed: REFERRAL_REVIEW_DATE,
     navLabel: 'Registration',
     shortTitle: 'NSET Registration Checklist',
     title: 'How to Register for Scaler NSET 2027 | Application Checklist',
@@ -82,7 +92,7 @@ const SST_GUIDES = [
         ordered: [
           'Start your application on Scaler and follow the sign-in or sign-up prompts.',
           'Have your Class 10 and Class 12 academic details and any eligible JEE Main or SAT scores ready when filling in your profile.',
-          'Review the application and the fee summary. If a coupon field is available, see the checkout help guide before paying.',
+          `Review the application fee summary. For eligible referrals, code ${REFERRAL_CODE} offers ${REFERRAL_DISCOUNT_PERCENT}% off the application fee. Verify the amount before paying.`,
           'Follow the dashboard instructions to record your video essay and book an NSET slot if your application requires the test.',
         ],
       },
@@ -256,6 +266,7 @@ const SST_GUIDES = [
   },
   {
     path: '/scaler-nset-faq/',
+    lastReviewed: REFERRAL_REVIEW_DATE,
     navLabel: 'FAQ',
     shortTitle: 'Scaler NSET FAQ',
     title: 'Scaler NSET FAQ | Attempts, Interviews & Application Questions',

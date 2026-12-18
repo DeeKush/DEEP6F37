@@ -1,18 +1,19 @@
 import {
   AUTHOR_NAME, CANONICAL_ORIGIN, CANONICAL_URL, OG_IMAGE_URL, SITE_NAME, REFERRAL_CODE,
 } from '../constants.js';
+import { REFERRAL_DISCOUNT_PERCENT, REFERRAL_REVIEW_DATE } from './referrals.js';
 import { ADMISSION_YEAR } from './admissions.js';
 import { getGuideByPath, normalizePath } from './guides.js';
 
 export const HOME_SEO = {
   path: '/',
-  title: `Scaler NSET Referral Code ${ADMISSION_YEAR} | ${REFERRAL_CODE}`,
-  description: `Find student referral code ${REFERRAL_CODE}, see what to verify at checkout, and check Scaler’s published NSET dates, application fee and exam format.`,
+  title: `Scaler NSET Referral Code ${ADMISSION_YEAR} | ${REFERRAL_DISCOUNT_PERCENT}% Off | ${REFERRAL_CODE}`,
+  description: `Use Scaler NSET referral code ${REFERRAL_CODE} for ${REFERRAL_DISCOUNT_PERCENT}% off the application fee if eligible. Verify the total and check official registration and exam details.`,
   canonical: CANONICAL_URL,
   ogType: 'website',
   image: OG_IMAGE_URL,
   imageAlt: 'Independent NSET student referral guide',
-  lastModified: '2026-12-19',
+  lastModified: REFERRAL_REVIEW_DATE,
   indexable: true,
 };
 

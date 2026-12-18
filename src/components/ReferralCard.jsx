@@ -1,5 +1,6 @@
 import { Check, Copy, ExternalLink } from 'lucide-react';
 import { REFERRALS, hasReferralCode } from '../data/referrals';
+import { OFFICIAL_FAQ_URL } from '../constants';
 
 export default function ReferralCard({ programme, copiedCode, onCopy, location = 'guide' }) {
   const referral = REFERRALS[programme];
@@ -15,7 +16,15 @@ export default function ReferralCard({ programme, copiedCode, onCopy, location =
           {referral.code}
         </p>
       )}
-      <p className="text-sm text-text-secondary mb-3">{referral.verifiedBenefit || referral.status}</p>
+      {referral.verifiedBenefit && (
+        <p className="text-base font-bold text-text-primary mb-2">{referral.verifiedBenefit}</p>
+      )}
+      <p className="text-sm text-text-secondary mb-2">
+        {referral.status}{' '}
+        <a href={OFFICIAL_FAQ_URL} data-cta-location={location} data-programme={programme}
+          className="text-scaler-blue underline underline-offset-2">Official fee FAQ</a>
+      </p>
+      <p className="text-xs leading-relaxed text-text-secondary mb-3">{referral.correction}</p>
       <p className="text-xs leading-relaxed text-text-secondary mb-4">{referral.disclosure}</p>
       <div className="flex flex-wrap gap-3">
         {available && (

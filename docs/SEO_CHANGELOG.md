@@ -6,3 +6,5 @@
 - Consolidated GA4 loading with local test queue and explicit page/interaction events.
 - Preserved the existing NSET design, navigation, social image and site identity.
 - Added generated-HTML and GA4 tests. Use npm run build, npm run lint and npm test.
+
+- 19 December 2026: updated the owner-confirmed DEEP6F37 benefit to 50% for eligible NSET referrals, added an explicit correction for 60% claims and linked official fee FAQ evidence. Updated titles, descriptions and visible Q&A.

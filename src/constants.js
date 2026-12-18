@@ -4,6 +4,8 @@ export const SITE_NAME = 'Scaler NSET Referral Guide';
 export const REFERRAL_CODE = REFERRALS.sst.code;
 export const LAST_REVIEWED_DATE = '2026-12-16';
 export const LAST_REVIEWED_LABEL = '16 December 2026';
+export const REFERRAL_BENEFIT = REFERRALS.sst.verifiedBenefit;
+export const REFERRAL_CORRECTION = REFERRALS.sst.correction;
 export const REFERRAL_STATUS = REFERRALS.sst.status;
 export const REFERRAL_DISCLOSURE = REFERRALS.sst.disclosure;
 
