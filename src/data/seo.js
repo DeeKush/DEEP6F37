@@ -36,6 +36,7 @@ export function getSeoForPath(pathname) {
     indexable: true,
     parentPath: guide.parentPath,
     headline: guide.h1,
+    citations: guide.sources.map(source => source.url),
     breadcrumbName: guide.shortTitle,
   };
 }
@@ -83,6 +84,7 @@ export function buildStructuredData(pathname) {
         '@type': 'Article',
         '@id': `${seo.canonical}#article`,
         headline: seo.headline,
+        citation: seo.citations,
         description: seo.description,
         mainEntityOfPage: { '@id': webpageId },
         dateModified: seo.lastModified,

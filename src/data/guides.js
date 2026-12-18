@@ -1,5 +1,5 @@
 import {
-  REFERRAL_CODE, REFERRAL_BENEFIT, REFERRAL_CORRECTION, REFERRAL_STATUS, SCHOOL_URL, LAST_REVIEWED_DATE,
+  REFERRAL_CODE, SCHOOL_URL, LAST_REVIEWED_DATE,
   ADMISSION_URL, OFFICIAL_FAQ_URL, REFERRAL_TERMS_URL, CS_AI_URL,
 } from '../constants.js';
 import { REFERRALS, REFERRAL_DISCOUNT_PERCENT, REFERRAL_REVIEW_DATE } from './referrals.js';
@@ -23,7 +23,7 @@ const SST_GUIDES = [
     h1: `How to Use ${REFERRAL_CODE} at Scaler NSET Checkout`,
     answerFirst: {
       question: `How much is the NSET application fee with ${REFERRAL_CODE}?`,
-      answer: `Use ${REFERRAL_CODE} for ${REFERRAL_BENEFIT}. At the published ${JANUARY_ROUND.applicationFee} fee for the January 2027 round, an eligible applicant would pay ₹500 if the full discount is applied. Enter the code in the official application fee screen before paying. ${REFERRAL_STATUS}`,
+      answer: `₹500 if Scaler applies the full ${REFERRAL_DISCOUNT_PERCENT}% referral discount to the ${JANUARY_ROUND.applicationFee} January ${ADMISSION_YEAR} application fee. Enter ${REFERRAL_CODE} on the official fee screen and check the payable amount before paying.`,
     },
     highlights: [
       { label: 'Published January fee', value: JANUARY_ROUND.applicationFee },
@@ -52,19 +52,11 @@ const SST_GUIDES = [
         },
       },
       {
-        heading: 'How much can I save on NSET registration?',
-        paragraphs: [
-          `Scaler’s official FAQ lists a ${REFERRAL_DISCOUNT_PERCENT}% application fee discount for applicants referred by a Scaler learner. At the published standard fee of ${JANUARY_ROUND.applicationFee}, an eligible applicant receiving that discount would pay ₹500.`,
-          REFERRAL_CORRECTION,
-          'Review the itemised total on the official application before paying.',
-        ],
-        link: { label: 'Read Scaler’s published application fee referral policy', url: OFFICIAL_FAQ_URL },
-      },
-      {
         heading: 'Who sets referral eligibility?',
         paragraphs: [
           'Scaler’s public referral policy says public sharing may affect eligibility. Ask Scaler which terms apply to your NSET round and whether publicly shared student codes qualify.',
         ],
+        link: { label: 'Read Scaler’s referral terms', url: REFERRAL_TERMS_URL },
       },
     ],
     sources: [admissionSource, faqSource, { label: 'Scaler’s public referral policy', url: REFERRAL_TERMS_URL }],
@@ -154,7 +146,7 @@ const SST_GUIDES = [
       },
       {
         heading: 'NSET practice questions with worked answers',
-        paragraphs: ['These six original practice exercises cover basic maths and logical reasoning skills. Try them without notes before reading each solution. They are independently written study examples and do not reproduce Scaler’s exam or official mock papers.'],
+        paragraphs: ['These independently written exercises cover maths and logical reasoning. Try each question on paper before checking the worked answer. For examples from Scaler, use the official guide linked below.'],
         table: {
           headers: ['Practice question', 'Worked answer'],
           rows: [
@@ -164,6 +156,8 @@ const SST_GUIDES = [
             ['Sequences: Find the next term in 2, 6, 12, 20, 30, assuming consecutive differences continue increasing by 2.', 'The differences are 4, 6, 8 and 10. The next difference is 12, so the next term is 42.'],
             ['Arrangements: P sits to the left of Q, and R sits to the right of Q. In what order do they sit in a three-seat row?', 'The only valid order from left to right is P, Q, R.'],
             ['Deduction: Every member of group A belongs to group B. Some members of B belong to C. Must any member of A belong to C?', 'No. The members shared by B and C could all lie outside A. Draw overlapping sets to check the conclusion.'],
+            ['Counting with overlap: Of 40 students, 24 solved an algebra puzzle, 19 solved a logic puzzle and 8 solved neither. How many solved both?', '32 solved at least one puzzle. Adding 24 and 19 counts each student who solved both twice. Subtract 32 from 43 to get 11. Check by adding the four groups: 13 algebra only, 8 logic only, 11 both and 8 neither.'],
+            ['Scheduling: Four talks A, B, C and D each occupy one slot. A is before C, B is immediately after C, and D is before B. Which slots can D occupy?', 'C and B form a consecutive pair. Both A and D must precede C because neither can fit between C and B. The two possible schedules are A–D–C–B and D–A–C–B, so D can occupy slot 1 or 2.'],
           ],
         },
       },
