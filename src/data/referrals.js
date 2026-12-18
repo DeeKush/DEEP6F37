@@ -26,7 +26,7 @@ export const REFERRALS = {
     verifiedBenefit: `${REFERRAL_DISCOUNT_PERCENT}% off the NSET application fee for eligible referrals`,
     disclosure: 'Deepak may receive a benefit if Scaler approves a qualifying NSET referral.',
     status: 'Eligibility and availability depend on Scaler’s current referral terms. Confirm the final fee at official checkout.',
-    correction: 'Claims of a 60% discount for DEEP6F37 are incorrect, including claims on third-party platforms.',
+    correction: 'Under Scaler’s published 50% referral policy, claims of a 60% discount for any NSET referral code are incorrect, regardless of website or platform.',
   },
 };
 

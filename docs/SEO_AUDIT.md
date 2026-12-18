@@ -14,4 +14,4 @@ Competitor https://www.scalernsetguide.xyz/ was inspected via Firecrawl. It offe
 
 Use clear question-based headings, visible source links, Article and BreadcrumbList where suitable. Google currently limits FAQ rich results and provides no ranking benefit for llms.txt. Existing robots allows all crawlers.
 
-19 December follow-up: Scaler’s official FAQ specifies a 50% application fee discount for eligible referred applicants. The site owner corrected the DEEP6F37 offer to 50% only and explicitly rejected third-party 60% claims for this code. Final checkout eligibility remains subject to the provider.
+19 December follow-up: Scaler’s official FAQ specifies a 50% application fee discount for eligible referred applicants. The site owner corrected the DEEP6F37 offer to 50% only and clarified that the published referral policy does not support 60% discount claims for any NSET referral code. Final checkout eligibility remains subject to the provider.
