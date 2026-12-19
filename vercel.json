@@ -1,18 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "trailingSlash": true,
   "redirects": [
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "scaler-referral-code-zeta.vercel.app"
-        }
-      ],
-      "destination": "https://scaler-nset-referral.vercel.app/$1",
-      "permanent": true
-    }
+    { "source": "/", "destination": "https://lifebeyondjee.in/scaler-nset-referral-code", "permanent": true },
+    { "source": "/scaler-nset-referral-code", "destination": "https://lifebeyondjee.in/scaler-nset-referral-code", "permanent": true },
+    { "source": "/scaler-nset-referral-code/", "destination": "https://lifebeyondjee.in/scaler-nset-referral-code", "permanent": true },
+    { "source": "/nset-registration-guide", "destination": "https://lifebeyondjee.in/nset-registration-guide", "permanent": true },
+    { "source": "/nset-registration-guide/", "destination": "https://lifebeyondjee.in/nset-registration-guide", "permanent": true },
+    { "source": "/scaler-nset-exam-guide", "destination": "https://lifebeyondjee.in/guides/nset-syllabus-exam-pattern", "permanent": true },
+    { "source": "/scaler-nset-exam-guide/", "destination": "https://lifebeyondjee.in/guides/nset-syllabus-exam-pattern", "permanent": true },
+    { "source": "/scaler-school-of-technology-review", "destination": "https://lifebeyondjee.in/scaler-school-of-technology-review", "permanent": true },
+    { "source": "/scaler-school-of-technology-review/", "destination": "https://lifebeyondjee.in/scaler-school-of-technology-review", "permanent": true },
+    { "source": "/scaler-admission-guide", "destination": "https://lifebeyondjee.in/guides/scaler-nset-admission", "permanent": true },
+    { "source": "/scaler-admission-guide/", "destination": "https://lifebeyondjee.in/guides/scaler-nset-admission", "permanent": true },
+    { "source": "/scaler-nset-faq", "destination": "https://lifebeyondjee.in/scaler-nset-faq", "permanent": true },
+    { "source": "/scaler-nset-faq/", "destination": "https://lifebeyondjee.in/scaler-nset-faq", "permanent": true }
   ],
   "headers": [
     {
